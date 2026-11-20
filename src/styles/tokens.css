@@ -27,6 +27,7 @@
   --primary: #e85002;   /* Buttons, links, active states */
   --on-primary: #000000; /* black on orange passes AA (5.6:1); white does not */
   --ai: #d9c3ab;        /* Settl AI: the gradient's sand tone, never used for actions */
+  --on-ai: #000000;     /* text on a filled sand button */
 
   /* Status */
   --matched: #4ade80;
@@ -68,6 +69,11 @@
     radial-gradient(1100px 600px at 92% 4%, #c10801cc, #c1080100 72%),
     linear-gradient(180deg, #2a0603 0%, #0a0a0a 640px);
   --hero: var(--page-bg);
+  /* The same glow split into parts, so the app can drift each light slowly (see .glow in app.css). */
+  --glow-sand: #d9c3ab66;
+  --glow-orange: #f16001a6;
+  --glow-red: #c10801cc;
+  --glow-top: #2a0603;
 
   /* Feature card (e.g. Reconciled): a softer branding gradient with light text in both modes. */
   --on-deep: #f9f9f9;
@@ -118,6 +124,7 @@
   --primary: #cc4700;
   --on-primary: #ffffff;
   --ai: #8a6136;
+  --on-ai: #ffffff;
   --matched: #15803d;
   --pending: #a16207;
   --flagged: #b91c1c;
@@ -133,6 +140,10 @@
     radial-gradient(960px 560px at 32% -2%, #f1600175, #f1600100 70%),
     radial-gradient(1150px 640px at 92% 2%, #c1080159, #c1080100 72%),
     linear-gradient(180deg, #ffe2cf 0%, #fbfbfb 720px);
+  --glow-sand: #d9c3abcc;
+  --glow-orange: #f16001a6; /* stronger than the static page glow so the drift reads on white */
+  --glow-red: #c1080185;
+  --glow-top: #ffe2cf;
   --card-grad: linear-gradient(165deg, #ffffff 0%, #fafafa 100%);
   --card-edge: #ffffff;
   --tile: linear-gradient(145deg, #fff1e8, #ffe2cf);

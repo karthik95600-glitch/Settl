@@ -202,7 +202,7 @@ export function Overview() {
           </div>
           <div className="acts">
             <button className="btn sec" type="button" onClick={() => nav("/reports")}><Icon name="download" size={16} />Export report</button>
-            <button className="btn pri" type="button" onClick={() => openAsk()}><Icon name="spark" size={16} />Settl AI</button>
+            <button className="btn ai-solid" type="button" onClick={() => openAsk()}><Icon name="spark" size={16} />Settl AI</button>
           </div>
         </section>
 

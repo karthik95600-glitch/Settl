@@ -16,6 +16,18 @@ import { downloadText, sampleBankCsv, sampleRazorpayCsv, sampleRecordsCsv } from
 
 type Step = "bank" | "columns" | "records" | "review" | "score";
 const BANKS = [["HD", "HDFC Bank"], ["IC", "ICICI Bank"], ["SB", "SBI"], ["AX", "Axis Bank"], ["KO", "Kotak"]] as const;
+
+// Demo Account Aggregator: the mobile number always finds the same three accounts (HDFC, ICICI,
+// SBI), whichever banks are picked on the first screen. Each takes over a slice of the sample
+// bank's transactions (its sourceId), so the Overview card stack, Sources and Transactions all
+// show several accounts.
+const DEFAULT_BANKS = ["HDFC Bank", "ICICI Bank", "SBI"];
+interface AaAccount { id: string; bank: string; name: string; label: string }
+const AA_ACCOUNTS: AaAccount[] = [
+  { id: "hdfc", bank: "HDFC Bank", name: "HDFC Current ••4821", label: "Current account ••4821" },
+  { id: "icici", bank: "ICICI Bank", name: "ICICI Current ••0193", label: "Current account ••0193" },
+  { id: "sbi", bank: "SBI", name: "SBI Savings ••7712", label: "Savings account ••7712" },
+];
 const FORMATS_KEY = "settl:formats";
 
 interface RecordFile { name: string; kind: "records" | "gateway"; count: number; from: string; to: string }
@@ -52,7 +64,8 @@ export function Onboarding() {
   // Step 1: about you + bank
   const [owner, setOwner] = useState("");
   const [business, setBusiness] = useState("");
-  const [bank, setBank] = useState<string>("HDFC Bank");
+  const [banks, setBanks] = useState<string[]>(DEFAULT_BANKS); // several can be picked; three to start
+  const toggleBank = (n: string) => setBanks((b) => (b.includes(n) ? (b.length > 1 ? b.filter((x) => x !== n) : b) : [...b, n]));
   const [mobile, setMobile] = useState("");
   const [aa, setAa] = useState<null | "otp" | "approve">(null);
   const [otp, setOtp] = useState("");
@@ -62,6 +75,9 @@ export function Onboarding() {
   const [bankHow, setBankHow] = useState<"connected" | "uploaded">("connected");
   const [demoBank, setDemoBank] = useState(false);
   const [bankNote, setBankNote] = useState<string | null>(null);
+  const found = AA_ACCOUNTS;
+  const [share, setShare] = useState<string[]>(AA_ACCOUNTS.map((a) => a.id)); // all ticked by default
+  const [accounts, setAccounts] = useState<AaAccount[]>([]); // what was actually shared
   const bankInput = useRef<HTMLInputElement>(null);
 
   // Column check
@@ -83,11 +99,14 @@ export function Onboarding() {
   // ---------- Bank: demo Account Aggregator connection ----------
   const finishDemoConnect = () => {
     const sample = buildSample(owner || "Karthik", business || "Karthik Textiles");
-    setBankTxns(sample.bank);
-    setBankName(`${bank} ••4821`);
+    const shared = found.filter((a) => share.includes(a.id));
+    const txns = sample.bank.filter((b) => share.includes(b.sourceId ?? "hdfc"));
+    setBankTxns(txns);
+    setAccounts(shared);
+    setBankName(shared[0]?.name ?? "HDFC Current ••4821");
     setBankHow("connected");
     setDemoBank(true);
-    setBankNote(`Connected. ${sample.bank.length} transactions fetched from the sample bank.`);
+    setBankNote(`Connected ${shared.length} account${shared.length === 1 ? "" : "s"}. ${txns.length} transactions fetched from the sample bank.`);
     setAa(null); setOtp("");
     setStep("records");
   };
@@ -117,6 +136,7 @@ export function Onboarding() {
     setBankName(sh.fileName.replace(/\.(csv|xlsx?|txt)$/i, ""));
     setBankHow("uploaded");
     setDemoBank(false);
+    setAccounts([]);
     setBankNote(`Read ${txns.length} transactions from ${sh.fileName}${skipped ? `. Skipped ${skipped} rows without a date or amount (usually totals or blank lines).` : "."}`);
     setStep("records");
   };
@@ -169,8 +189,9 @@ export function Onboarding() {
   // ---------- Review + score ----------
   const dataset = useMemo(() => bankTxns ? makeDataset({
     owner: owner.trim() || "Karthik", business: business.trim() || "Your business", bankName, bankHow, bank: bankTxns,
+    bankAccounts: accounts.length ? accounts.map((a) => ({ id: a.id, name: a.name })) : undefined,
     records, recordsName: files.find((f) => f.kind === "records")?.name, payouts, payoutSources,
-  }) : null, [bankTxns, owner, business, bankName, bankHow, records, files, payouts, payoutSources]);
+  }) : null, [bankTxns, owner, business, bankName, bankHow, accounts, records, files, payouts, payoutSources]);
   const preview = useMemo(() => (dataset && step === "score" ? reconcile(dataset, EMPTY_DECISIONS) : null), [dataset, step]);
 
   const finish = (to: string) => { if (dataset) startOwn(dataset); nav(to); };
@@ -190,21 +211,24 @@ export function Onboarding() {
       {step === "bank" && (
         <div className="ob-body">
           <div className="ob-main">
-            <div className="stack" style={{ gap: 8 }}><h1 className="title">Connect your bank</h1><span className="mut" style={{ fontSize: 16 }}>Safe and secure through India's RBI-approved system. You stay in control.</span></div>
+            <div className="stack" style={{ gap: 8 }}><h1 className="title">Connect your banks</h1><span className="mut" style={{ fontSize: 16 }}>Safe and secure through India's RBI-approved system. You stay in control.</span></div>
             {/* Portfolio demo: tell visitors they don't need to enter real details. */}
             <div className="demo-note" role="note"><Icon name="info" size={16} /><span><b>This is a demo.</b> Use any name and any 10-digit number. Nothing is checked or sent anywhere.</span></div>
             <div className="row" style={{ flexWrap: "wrap" }}>
               <div className="field"><label className="label" htmlFor="ob-owner">What should we call you?</label><input id="ob-owner" className="input" value={owner} onChange={(e) => setOwner(e.target.value)} placeholder="Karthik" autoComplete="given-name" /></div>
               <div className="field"><label className="label" htmlFor="ob-biz">Business name <span style={{ fontWeight: 400 }}>(optional)</span></label><input id="ob-biz" className="input" value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Karthik Textiles" autoComplete="organization" /></div>
             </div>
-            <div className="stack" style={{ gap: 10 }} role="group" aria-label="Choose your bank">
-              <span className="label">Choose your bank</span>
+            <div className="stack" style={{ gap: 10 }} role="group" aria-label="Choose your banks">
+              <span className="label">Choose your banks</span>
               <div className="banks">
-                {BANKS.map(([s, n]) => (
-                  <button key={n} type="button" className="bank" aria-pressed={bank === n} onClick={() => setBank(n)}>
-                    <span className="bl">{s}</span>{n}{bank === n && <span className="tick"><Icon name="check" size={12} /></span>}
-                  </button>
-                ))}
+                {BANKS.map(([s, n]) => {
+                  const on = banks.includes(n);
+                  return (
+                    <button key={n} type="button" className="bank" aria-pressed={on} onClick={() => toggleBank(n)}>
+                      <span className="bl">{s}</span>{n}{on && <span className="tick"><Icon name="check" size={12} /></span>}
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div className="row" style={{ flexWrap: "wrap" }}>
@@ -212,7 +236,7 @@ export function Onboarding() {
               <div className="field"><label className="label" htmlFor="ob-months">Fetch transactions from</label><select id="ob-months" className="select" defaultValue="6"><option value="1">Last month</option><option value="3">Last 3 months</option><option value="6">Last 6 months</option></select></div>
             </div>
             {mobile && !mobileOk && <span className="err">Enter the 10-digit mobile number linked to your bank.</span>}
-            <button className="btn pri lg" type="button" disabled={!mobileOk} onClick={() => setAa("otp")}>Connect {bank}</button>
+            <button className="btn pri lg" type="button" disabled={!mobileOk} onClick={() => setAa("otp")}>Connect your banks</button>
             <div className="or"><span />or<span /></div>
             <div className="between" style={{ flexWrap: "wrap" }}>
               <span className="mut">Bank not on Account Aggregator, or prefer files?</span>
@@ -334,7 +358,9 @@ export function Onboarding() {
             <table className="t">
               <thead><tr><th>Source</th><th>Side</th><th>How</th><th>Covers</th><th className="r">Items</th></tr></thead>
               <tbody>
-                <tr><td><b>{bankName}</b></td><td><span className="pill p-primary">Bank</span></td><td className="mut">{bankHow === "connected" ? "Connected · syncs daily" : "Uploaded"}</td><td>{shortDate(dataset.period.from)} – {shortDate(dataset.period.to)}</td><td className="r">{bankTxns?.length}</td></tr>
+                {dataset.sources.filter((s) => s.kind === "bank").map((s) => (
+                  <tr key={s.id}><td><b>{s.name}</b></td><td><span className="pill p-primary">Bank</span></td><td className="mut">{bankHow === "connected" ? "Connected · syncs daily" : "Uploaded"}</td><td>{s.covers}</td><td className="r">{dataset.sources.length > 1 && accounts.length ? bankTxns?.filter((b) => b.sourceId === s.id).length : bankTxns?.length}</td></tr>
+                ))}
                 {files.map((f) => (
                   <tr key={f.name}><td><b>{f.name}</b></td><td><span className="pill p-neutral">Your records</span></td><td className="mut">Uploaded</td><td style={{ color: f.to < dataset.period.to ? "var(--pending)" : undefined }}>{shortDate(f.from)} – {shortDate(f.to)}</td><td className="r">{f.count}</td></tr>
                 ))}
@@ -380,7 +406,7 @@ export function Onboarding() {
       {aa && (
         <div className="scrim" role="dialog" aria-modal="true" aria-labelledby="aa-title">
           <div className="modal">
-            <div className="flexr" style={{ gap: 12 }}><span className="spark" style={{ background: "var(--primary-tint)", color: "var(--primary)" }}><Icon name="lock" size={20} /></span><h2 id="aa-title" className="h3" style={{ fontSize: 20 }}>{aa === "otp" ? "Enter your Account Aggregator OTP" : `Approve sharing from ${bank}`}</h2></div>
+            <div className="flexr" style={{ gap: 12 }}><span className="spark" style={{ background: "var(--primary-tint)", color: "var(--primary)" }}><Icon name="lock" size={20} /></span><h2 id="aa-title" className="h3" style={{ fontSize: 20 }}>{aa === "otp" ? "Enter your Account Aggregator OTP" : "Approve sharing with Settl"}</h2></div>
             {aa === "otp" ? (
               <>
                 <span className="mut">We sent a 6-digit code to {mobile}. <span className="pill p-neutral" style={{ height: 22 }}>Demo: any 6 digits work</span></span>
@@ -389,14 +415,27 @@ export function Onboarding() {
               </>
             ) : (
               <>
+                <div className="stack" style={{ gap: 8 }} role="group" aria-labelledby="aa-accts">
+                  <span id="aa-accts" className="label">Accounts linked to {mobile} <span className="mut" style={{ fontWeight: 400 }}>· {share.length} of {found.length} selected</span></span>
+                  {found.map((a) => {
+                    const on = share.includes(a.id);
+                    return (
+                      <label key={a.id} className={"aa-acc" + (on ? " on" : "")}>
+                        <input type="checkbox" checked={on} disabled={on && share.length === 1} onChange={() => setShare((s) => (on ? s.filter((x) => x !== a.id) : [...s, a.id]))} />
+                        <span className="bl">{BANKS.find(([, n]) => n === a.bank)?.[0] ?? a.bank.slice(0, 2).toUpperCase()}</span>
+                        <span className="stack" style={{ gap: 0 }}><b className="small">{a.bank}</b><span className="mut small">{a.label}</span></span>
+                        <span className="aa-box" aria-hidden="true">{on && <Icon name="check" size={12} />}</span>
+                      </label>
+                    );
+                  })}
+                </div>
                 <div className="card" style={{ background: "var(--raised)", border: 0, gap: 8 }}>
-                  <div className="between small"><span className="mut">Account</span><span>{bank} Current ••4821</span></div>
                   <div className="between small"><span className="mut">Data</span><span>Transactions only</span></div>
                   <div className="between small"><span className="mut">Period</span><span>Last 6 months, refreshed daily</span></div>
                   <div className="between small"><span className="mut">Shared with</span><span>Settl, until you revoke</span></div>
                 </div>
                 <span className="mut small">In the real product this approval happens inside your Account Aggregator app. Here it connects to a sample bank.</span>
-                <div className="between"><button className="btn sec" type="button" onClick={() => { setAa(null); setOtp(""); }}>Deny</button><button className="btn pri" type="button" onClick={finishDemoConnect}>Approve</button></div>
+                <div className="between"><button className="btn sec" type="button" onClick={() => { setAa(null); setOtp(""); }}>Deny</button><button className="btn pri" type="button" onClick={finishDemoConnect}>Approve {share.length} account{share.length === 1 ? "" : "s"}</button></div>
               </>
             )}
           </div>

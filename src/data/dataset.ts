@@ -18,6 +18,8 @@ export interface OwnParts {
   business: string;
   bankName: string;
   bankHow: "connected" | "uploaded";
+  /** Several bank accounts shared at once (demo Account Aggregator). Each transaction's sourceId names its account. */
+  bankAccounts?: { id: string; name: string }[];
   bank: BankTxn[];
   records: RecordEntry[];
   recordsName?: string;
@@ -31,9 +33,13 @@ export function makeDataset(p: OwnParts): Dataset {
   const from = dates[0] ?? "2026-10-01";
   const to = dates[dates.length - 1] ?? from;
   const range = `${shortDate(from)} – ${shortDate(to)}`;
-  const sources: Source[] = [
-    { id: p.bank[0]?.sourceId ?? "bank", kind: "bank", name: p.bankName, short: initials(p.bankName), how: p.bankHow, covers: range },
-  ];
+  const sources: Source[] = p.bankAccounts?.length
+    ? p.bankAccounts.map((a) => {
+        const ds = p.bank.filter((b) => b.sourceId === a.id).map((b) => b.date).sort();
+        const covers = ds.length ? `${shortDate(ds[0])} – ${shortDate(ds[ds.length - 1])}` : range;
+        return { id: a.id, kind: "bank" as const, name: a.name, short: initials(a.name), how: p.bankHow, covers };
+      })
+    : [{ id: p.bank[0]?.sourceId ?? "bank", kind: "bank", name: p.bankName, short: initials(p.bankName), how: p.bankHow, covers: range }];
   if (p.records.length) sources.push({ id: p.records[0].sourceId, kind: "records", name: p.recordsName ?? "Your records", short: "XL", how: "uploaded", covers: range });
   sources.push(...p.payoutSources);
   return {
