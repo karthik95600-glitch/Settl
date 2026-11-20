@@ -89,7 +89,7 @@ export function Reconcile() {
       <TopBar title="Reconcile" subtitle={`${data.period.label} · ${bankName} vs your records`}>
         {high.length > 0 && <span className="mut small">{high.length} suggestions are 90% or more</span>}
         {high.length > 0 && (
-          <button className="btn pri" type="button" onClick={() => { accept(high.map((m) => m.id)); setSelId(null); setToast({ text: `Accepted ${high.length} matches` }); }}>
+          <button className="btn ink" type="button" onClick={() => { accept(high.map((m) => m.id)); setSelId(null); setToast({ text: `Accepted ${high.length} matches` }); }}>
             <Icon name="check" size={16} />Accept {high.length}
           </button>
         )}

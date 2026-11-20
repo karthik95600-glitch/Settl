@@ -28,6 +28,7 @@
   --on-primary: #000000; /* black on orange passes AA (5.6:1); white does not */
   --ai: #d9c3ab;        /* Settl AI: the gradient's sand tone, never used for actions */
   --on-ai: #000000;     /* text on a filled sand button */
+  --tonal-fg: #f47a3a;  /* orange text on a soft orange fill */
 
   /* Status */
   --matched: #4ade80;
@@ -74,6 +75,15 @@
   --glow-orange: #f16001a6;
   --glow-red: #c10801cc;
   --glow-top: #2a0603;
+  /* Richer page glow (every app screen): more shades of the same ember family. */
+  --rg-sand: #e8c9a899;
+  --rg-peach: #ffa86659;
+  --rg-amber: #ff7a1fa6;
+  --rg-orange: #f16001b3;
+  --rg-red: #c10801cc;
+  --rg-wine: #5e0716e6;
+  --rg-top: #2e0704;
+  --rg-mid: #170403;
 
   /* Feature card (e.g. Reconciled): a softer branding gradient with light text in both modes. */
   --on-deep: #f9f9f9;
@@ -125,6 +135,7 @@
   --on-primary: #ffffff;
   --ai: #8a6136;
   --on-ai: #ffffff;
+  --tonal-fg: #a83a00;
   --matched: #15803d;
   --pending: #a16207;
   --flagged: #b91c1c;
@@ -144,6 +155,15 @@
   --glow-orange: #f16001a6; /* stronger than the static page glow so the drift reads on white */
   --glow-red: #c1080185;
   --glow-top: #ffe2cf;
+  /* Deeper, more saturated shades so the light-mode gradient reads as colour, not pale wash. */
+  --rg-sand: #c9a07ae6;
+  --rg-peach: #ff9a55d9;
+  --rg-amber: #ff7a1fcc;
+  --rg-orange: #e85002cc;
+  --rg-red: #c10801a6;
+  --rg-wine: #7a0e1480;
+  --rg-top: #ffc29a;
+  --rg-mid: #ffd9bf;
   --card-grad: linear-gradient(165deg, #ffffff 0%, #fafafa 100%);
   --card-edge: #ffffff;
   --tile: linear-gradient(145deg, #fff1e8, #ffe2cf);

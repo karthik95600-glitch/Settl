@@ -56,7 +56,7 @@ export function Transactions() {
                 {(Object.keys(STATUS_PILL) as TxnStatus[]).map((k) => <option key={k} value={k}>{STATUS_PILL[k].label}</option>)}
               </select>
             </div>
-            <span className="mut small">{rows.length} shown</span>
+            <span className="glow-chip">{rows.length} shown</span>
           </div>
           <div className="tabs" role="tablist">
             {([["all", "All"], ["in", "Money in"], ["out", "Money out"]] as [Dir, string][]).map(([id, label]) => (

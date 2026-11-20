@@ -26,7 +26,7 @@ export function Sources() {
     <>
       <TopBar title="Sources" subtitle={`${data.sources.length} sources · ${data.period.label}`}>
         {/* Shown at full strength for the design; adding a source isn't built in this concept yet. */}
-        <button className="btn pri" type="button"><Icon name="plus" size={16} />Add source</button>
+        <button className="btn ink" type="button"><Icon name="plus" size={16} />Add source</button>
       </TopBar>
       <main className="c">
         <span className="mut">Each bar shows which days of {data.period.label} a source covers. A dashed amber end means days are missing.</span>
@@ -47,7 +47,7 @@ export function Sources() {
                 <span style={{ fontWeight: 600, color: gapDays > 0 ? "var(--pending)" : "var(--muted)" }}>{gapDays > 0 ? `Ends ${shortDate(last)} · ${gapDays} day${gapDays === 1 ? "" : "s"} missing` : "Covers the whole period"}</span>
                 <span className="mut">{count} {unit}</span>
               </div>
-              <button className={"btn sm " + (gapDays > 0 ? "pri" : "sec")} type="button" style={{ alignSelf: "flex-start" }} disabled={s.how === "uploaded" && gapDays === 0}>
+              <button className={"btn sm " + (gapDays > 0 ? "tonal" : "sec")} type="button" style={{ alignSelf: "flex-start" }} disabled={s.how === "uploaded" && gapDays === 0}>
                 {s.how === "connected" ? "Manage connection" : gapDays > 0 ? "Upload newer report" : "Up to date"}
               </button>
             </div>

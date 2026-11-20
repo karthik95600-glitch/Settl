@@ -1,4 +1,4 @@
-import { Navigate, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Logo } from "./Logo";
@@ -53,6 +53,7 @@ function useSidebar() {
 export function AppLayout() {
   const { data, result, mode, saveError } = useStore();
   const { mini, toggle } = useSidebar();
+  const page = useLocation().pathname.split("/")[1] || "overview"; // lets a screen get its own background
   if (mode === "none") return <Navigate to="/start" replace />;
   const counts: Record<string, number> = { "/reconcile": result.suggestions.length, "/exceptions": result.exceptions.length };
   return (
@@ -82,7 +83,7 @@ export function AppLayout() {
             <div><b>{data.business.name}</b><small>Data stays in this browser</small></div>
           </div>
         </aside>
-        <div className="col"><Outlet /></div>
+        <div className="col" data-page={page}><Outlet /></div>
       </div>
     </div>
   );
@@ -121,7 +122,7 @@ export function TopBar({ title, subtitle, children }: { title: string; subtitle?
         {children ?? (
           <>
             <span className="ctl">{data.period.label}</span>
-            <button className="btn ai" type="button" onClick={() => openAsk()}><Icon name="spark" size={16} />Settl AI</button>
+            <button className="btn ai-solid" type="button" onClick={() => openAsk()}><Icon name="spark" size={16} />Settl AI</button>
           </>
         )}
       </div>
