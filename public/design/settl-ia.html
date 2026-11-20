@@ -1,0 +1,237 @@
+<title>Settl Sitemap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Low-fidelity sitemap read top-down with arrows: open Settl → first visit or coming back
+   → screens → what people can do on each. Black, greys and white only, single light look on purpose. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --box: #ffffff;
+  --soft: #f3f3f3;
+  --line: #d6d6d6;
+  --wire: #8c8c8c;
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --font: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1440px; margin: 0 auto; padding-block: 40px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.title { display: flex; flex-direction: column; gap: 4px; }
+h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.015em; }
+.sub { color: var(--muted); font-size: 15px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 16px; height: 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--box); }
+.sw.scr { border: 2px solid var(--ink); }
+.sw.pop { border: 1.5px dashed var(--wire); }
+.sw.ai { background: var(--soft); border: 1px dotted var(--ink); }
+.sw.arw { width: 22px; height: 10px; border: 0; background: none; position: relative; }
+.sw.arw::before { content: ""; position: absolute; left: 0; right: 6px; top: 4px; height: 1.5px; background: var(--wire); }
+.sw.arw::after { content: ""; position: absolute; right: 0; top: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid var(--wire); }
+
+.board { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.tree { min-width: 1300px; padding: 36px 32px 40px; display: flex; flex-direction: column; align-items: center; }
+
+/* Boxes */
+.node { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: 10px 13px; display: flex; flex-direction: column; gap: 2px; position: relative; }
+.node b { font-size: 14px; font-weight: 600; }
+.goal { font-size: 12px; color: var(--muted); }
+.start { background: var(--ink); color: #ffffff; border-color: var(--ink); border-radius: 999px; padding: 11px 26px; align-items: center; }
+.start b { font-size: 15px; }
+.area { border: 2px solid var(--ink); align-items: center; text-align: center; padding: 12px 16px; }
+.area b { font-size: 15px; }
+.scr { border: 2px solid var(--ink); }
+.pop { border-style: dashed; border-color: var(--wire); }
+.ai { background: var(--soft); border: 1px dotted var(--ink); }
+
+/* Arrows */
+.arr { position: relative; width: 1.5px; height: 30px; background: var(--wire); flex: none; }
+.arr::after { content: ""; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--wire); }
+.arr.short { height: 20px; }
+.arr .lbl { position: absolute; left: 10px; top: 50%; transform: translateY(-60%); white-space: nowrap; font-size: 12px; color: var(--muted); background: var(--bg); padding: 0 4px; }
+
+/* First split: first visit vs coming back */
+.split { display: grid; grid-template-columns: 270px 1fr; gap: 32px; width: 100%; position: relative; }
+.split::before { content: ""; position: absolute; top: 0; left: 135px; right: calc((100% - 302px) / 2); height: 1.5px; background: var(--wire); }
+.branch { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+
+/* First-time setup: numbered steps joined by arrows */
+.steps { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.step { flex-direction: row; align-items: flex-start; gap: 10px; width: 100%; }
+.n { flex: none; width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--ink); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.handoff { margin-top: 2px; font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; display: inline-flex; gap: 6px; align-items: center; }
+
+/* Everywhere strip under the main menu */
+.always { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
+.chip.ai { border: 1px dotted var(--ink); }
+
+/* Screens row */
+.screens { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; width: 100%; position: relative; padding-top: 32px; }
+.screens::before { content: ""; position: absolute; top: 0; left: calc((100% - 72px) / 14); right: calc((100% - 72px) / 14); height: 1.5px; background: var(--wire); }
+.col { display: flex; flex-direction: column; gap: 10px; position: relative; min-width: 0; }
+.col::before { content: ""; position: absolute; top: -32px; left: 50%; width: 1.5px; height: 31px; background: var(--wire); }
+.col::after { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--wire); }
+.col > .scr { min-height: 64px; }
+.items { display: flex; flex-direction: column; gap: 6px; padding-left: 14px; margin-left: 12px; border-left: 1.5px solid var(--line); }
+.it { font-size: 12.5px; line-height: 1.35; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--box); position: relative; }
+.it::before { content: ""; position: absolute; left: -15px; top: 50%; width: 13px; height: 1.5px; background: var(--line); }
+.it small { display: block; font-size: 11.5px; color: var(--muted); }
+.it.pop { border-style: dashed; border-color: var(--wire); }
+.it.ai { background: var(--soft); border: 1px dotted var(--ink); }
+.group { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -2px; }
+.waiting { position: absolute; top: -10px; right: -8px; font-size: 10.5px; font-weight: 600; background: var(--box); border: 1px solid var(--ink); border-radius: 999px; padding: 0 7px; line-height: 18px; }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="title">
+      <h1>Settl sitemap</h1>
+      <span class="sub">How a business owner gets set up and moves through Settl each month.</span>
+    </div>
+    <div class="legend">
+      <span><i class="sw scr"></i>Screen</span>
+      <span><i class="sw"></i>What you can see or do</span>
+      <span><i class="sw pop"></i>Pop-up or side panel</span>
+      <span><i class="sw ai"></i>Help from Settl AI</span>
+      <span><i class="sw arw"></i>Leads to</span>
+    </div>
+  </div>
+
+  <div class="board" role="img" aria-label="Settl sitemap. On a first visit, six setup steps lead to Overview. When coming back, the main menu leads to Overview, Transactions, Reconcile, Exceptions, Sources, Reports and Settings.">
+    <div class="tree">
+      <div class="node start"><b>Open Settl</b></div>
+      <div class="arr short"></div>
+      <div class="split">
+        <div class="branch">
+          <div class="arr"><span class="lbl">First visit</span></div>
+          <div class="node area" style="width:100%"><b>Get set up</b><span class="goal">About 2 minutes, done once</span></div>
+          <div class="arr"></div>
+          <div class="steps">
+            <div class="node step"><span class="n">1</span><div><b>Connect your bank</b><div class="goal">Your name, mobile number and bank</div></div></div>
+            <div class="arr short"></div>
+            <div class="node step pop"><span class="n">2</span><div><b>Enter the code</b><div class="goal">Sent to your phone</div></div></div>
+            <div class="arr short"></div>
+            <div class="node step pop"><span class="n">3</span><div><b>Approve sharing</b><div class="goal">Choose accounts and for how long</div></div></div>
+            <div class="arr short"></div>
+            <div class="node step"><span class="n">4</span><div><b>Add your records</b><div class="goal">Your sales ledger and payment reports, or try sample data</div></div></div>
+            <div class="arr short"></div>
+            <div class="node step"><span class="n">5</span><div><b>Check before matching</b><div class="goal">See what Settl will compare</div></div></div>
+            <div class="arr short"></div>
+            <div class="node step"><span class="n">6</span><div><b>See your results</b><div class="goal">What matched and what's left</div></div></div>
+            <div class="arr short"></div>
+            <span class="handoff">Continue to Overview</span>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="arr"><span class="lbl">Coming back</span></div>
+          <div class="node area" style="min-width:360px">
+            <b>Main menu</b>
+            <span class="goal">Available on every screen</span>
+            <div class="always">
+              <span class="chip">Search any payment</span>
+              <span class="chip ai">Ask Settl AI</span>
+              <span class="chip">Things waiting for you</span>
+            </div>
+          </div>
+          <div class="screens">
+            <div class="col">
+              <div class="node scr"><b>Overview</b><span class="goal">How is my month going?</span></div>
+              <div class="items">
+                <div class="it">Quick actions <small>Download report, Ask Settl AI</small></div>
+                <div class="it">How much is matched</div>
+                <div class="it">Money not matched yet</div>
+                <div class="it">Payouts on the way</div>
+                <div class="it">Money in vs money out <small>week by week</small></div>
+                <div class="it">Your bank accounts <small>amount hidden until you tap</small></div>
+                <div class="it">Things that need attention</div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="node scr"><b>Transactions</b><span class="goal">Find any payment</span></div>
+              <div class="items">
+                <div class="it">Search by name, amount or reference</div>
+                <div class="it">Filter by status</div>
+                <div class="group">View</div>
+                <div class="it">All</div>
+                <div class="it">Money in</div>
+                <div class="it">Money out</div>
+                <div class="it">List of payments <small>who, when, status, amount</small></div>
+                <div class="it pop">Payment details <small>match, bank details, add a note</small></div>
+                <div class="it ai">Explain this payment</div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="node scr"><b>Reconcile</b><span class="goal">Confirm what matches</span><span class="waiting">waiting</span></div>
+              <div class="items">
+                <div class="it">Accept all strong matches</div>
+                <div class="group">View</div>
+                <div class="it">Suggested matches</div>
+                <div class="it">Only in your bank</div>
+                <div class="it">Only in your records</div>
+                <div class="it">Compare side by side <small>bank vs your records, how sure Settl is</small></div>
+                <div class="it">Accept or reject</div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="node scr"><b>Exceptions</b><span class="goal">Fix what's wrong</span><span class="waiting">waiting</span></div>
+              <div class="items">
+                <div class="group">View</div>
+                <div class="it">All problems</div>
+                <div class="it">Duplicate entries</div>
+                <div class="it">Returned payments</div>
+                <div class="it">Short payouts</div>
+                <div class="it">Late payouts</div>
+                <div class="it">Already fixed</div>
+                <div class="it">Choose a fix <small>best option first, can undo</small></div>
+                <div class="it ai">Why this happened</div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="node scr"><b>Sources</b><span class="goal">Keep my data up to date</span></div>
+              <div class="items">
+                <div class="it">Add a source</div>
+                <div class="it">Your banks, records and payment apps</div>
+                <div class="it">Which days each one covers <small>missing days marked</small></div>
+                <div class="it">Upload a newer report</div>
+                <div class="it">Recent uploads</div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="node scr"><b>Reports</b><span class="goal">Close the month</span></div>
+              <div class="items">
+                <div class="it">Month-end checklist</div>
+                <div class="it">Lock the month <small>unlocking asks for a reason</small></div>
+                <div class="it">Month summary</div>
+                <div class="it">History of changes</div>
+                <div class="it">Download <small>PDF, spreadsheet, Tally</small></div>
+                <div class="it ai">Summary for your accountant</div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="node scr"><b>Settings</b><span class="goal">Manage my account</span></div>
+              <div class="items">
+                <div class="it">Your data <small>sample or your own, start over</small></div>
+                <div class="it">Business details</div>
+                <div class="it ai">What Settl AI can see</div>
+                <div class="it">Appearance</div>
+                <div class="it">Connected accounts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,662 @@
+<title>Settl Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: low-fidelity greyscale wireframes. Each screen is a fixed 1440x900 frame (flexbox only, so html.to.design maps it to auto layout), followed by yellow design-rationale notes. */
+:root {
+  color-scheme: light;
+  --canvas: #ECECEC; --paper: #FFFFFF; --soft: #FAFAFA;
+  --ink: #1F1F1F; --ink2: #5A5A5A; --ink3: #8A8A8A;
+  --line: #D4D4D4; --fill: #F0F0F0; --fill2: #E3E3E3;
+  --note: #FFF3BF; --note-ink: #4D3F00;
+  --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.45; }
+.page { max-width: 1500px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; display: flex; flex-direction: column; gap: 56px; }
+.intro { display: flex; flex-direction: column; gap: 14px; max-width: 760px; }
+.intro h1 { font-family: var(--display); font-size: 36px; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.intro p { margin: 0; color: var(--ink2); font-size: 16px; }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; }
+.index { display: flex; flex-wrap: wrap; gap: 6px; }
+.index a { font-size: 13px; color: var(--ink); text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; }
+.index a:hover, .index a:focus-visible { border-color: var(--ink); outline: none; }
+section.screen { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.sh { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sh h2 { font-family: var(--display); font-size: 22px; margin: 0; }
+.sh span { color: var(--ink2); font-size: 14px; }
+.scroller { overflow-x: auto; border-radius: 14px; }
+
+/* Frame */
+.frame { width: 1440px; height: 900px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; position: relative; flex: none; }
+.side { width: 232px; flex: none; border-right: 1px solid var(--line); padding: 20px 12px; display: flex; flex-direction: column; gap: 2px; background: var(--soft); }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 20px; padding: 4px 10px 20px; }
+.lm { width: 28px; height: 28px; border-radius: 8px; background: var(--fill2); border: 1.5px solid var(--ink3); flex: none; }
+.ni { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 8px; font-size: 14px; color: var(--ink2); }
+.ni.on { background: var(--fill2); color: var(--ink); font-weight: 700; }
+.ic { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--ink3); flex: none; }
+.cnt { margin-left: auto; font-size: 12px; font-weight: 700; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
+.sp { flex: 1; }
+.biz { display: flex; gap: 10px; align-items: center; padding: 12px 10px 0; border-top: 1px solid var(--line); margin-top: 8px; }
+.biz b { display: block; font-size: 13px; }
+.biz small { color: var(--ink3); font-size: 12px; }
+.av { width: 32px; height: 32px; border-radius: 50%; background: var(--fill2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
+.col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.top { height: 72px; flex: none; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; gap: 16px; }
+.top h1 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 0; }
+.top small { color: var(--ink3); font-size: 13px; }
+.tr { display: flex; gap: 10px; align-items: center; }
+.ctl { height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; color: var(--ink2); background: var(--paper); white-space: nowrap; }
+.ctl.search { width: 260px; color: var(--ink3); }
+.ctl.ai { border: 1.5px dashed var(--ink2); color: var(--ink); font-weight: 700; border-radius: 99px; }
+.ctl.pri { background: var(--ink); color: #FFFFFF; border-color: var(--ink); font-weight: 700; }
+.ctl.ghost { border-color: transparent; color: var(--ink); font-weight: 600; }
+.ctl.sm { height: 32px; font-size: 13px; padding: 0 10px; }
+main.c { flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; }
+.row { display: flex; gap: 16px; min-height: 0; }
+.stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: var(--paper); min-width: 0; }
+.g { flex: 1; }
+.lbl { font-size: 12px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+.num { font-family: var(--display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.h3 { font-family: var(--display); font-size: 16px; font-weight: 600; }
+.mut { color: var(--ink2); font-size: 13px; }
+.ph { background: var(--fill); border: 1px dashed var(--line); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--ink3); font-size: 12px; text-align: center; padding: 8px; }
+.bar { height: 8px; border-radius: 4px; background: var(--fill2); overflow: hidden; display: flex; }
+.bar span { background: var(--ink2); height: 100%; }
+.pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border: 1px solid var(--ink3); border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--ink2); white-space: nowrap; }
+.pill.solid { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.aibox { border: 1.5px dashed var(--ink2); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--soft); }
+.aih { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.flexr { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+.t th { text-align: left; font-size: 12px; color: var(--ink3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0 12px; height: 40px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.t td { height: 48px; padding: 0 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.t .r { text-align: right; font-variant-numeric: tabular-nums; }
+.t tr.selr td { background: var(--fill); }
+.t .cb { width: 16px; height: 16px; border: 1.5px solid var(--ink3); border-radius: 4px; display: inline-block; vertical-align: middle; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab { height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab.on { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+.drop { border: 2px dashed var(--ink3); border-radius: 16px; height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: var(--soft); }
+.steps { display: flex; gap: 20px; align-items: center; }
+.step { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink3); }
+.step b { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.step.on { color: var(--ink); font-weight: 700; }
+.step.done b { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.dash { width: 32px; height: 1px; background: var(--line); }
+.scrim { position: absolute; inset: 0; background: rgba(20, 20, 20, 0.45); display: flex; align-items: center; justify-content: center; }
+.modal { width: 580px; background: var(--paper); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.opt i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink3); flex: none; margin-top: 2px; }
+.opt.on { border-color: var(--ink); background: var(--soft); }
+.opt.on i { border: 6px solid var(--ink); }
+.opt b { display: block; font-size: 14px; }
+.ck { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ck .bx { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--ink3); flex: none; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.ck .bx.done { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+.panel { width: 420px; flex: none; border-left: 1px solid var(--line); display: flex; flex-direction: column; background: var(--paper); }
+.panel .ph-h { height: 72px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; flex: none; }
+.bub { padding: 12px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
+.bub.u { align-self: flex-end; background: var(--ink); color: #FFFFFF; max-width: 80%; }
+.bub.b { background: var(--fill); max-width: 94%; display: flex; flex-direction: column; gap: 8px; }
+.cite { font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; background: var(--paper); font-weight: 600; }
+.ring { width: 180px; height: 180px; border-radius: 50%; border: 18px solid var(--fill2); border-top-color: var(--ink2); border-right-color: var(--ink2); border-bottom-color: var(--ink2); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 36px; font-weight: 600; flex: none; }
+.mapcol { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.mapcol .ctl { width: 100%; justify-content: space-between; }
+.cell { height: 40px; border-bottom: 1px solid var(--line); display: flex; align-items: center; font-size: 13px; padding: 0 4px; white-space: nowrap; overflow: hidden; }
+.side-by { display: flex; gap: 16px; align-items: stretch; }
+.rec { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.link { width: 88px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.qi { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.qi.on { border: 2px solid var(--ink); }
+.srcc { border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-width: 0; }
+.cov { display: flex; gap: 3px; }
+.cov span { flex: 1; height: 14px; border-radius: 3px; background: var(--ink2); }
+.cov span.gap { background: var(--paper); border: 1.5px dashed var(--ink2); }
+
+/* Notes */
+.notes { display: flex; gap: 12px; flex-wrap: wrap; }
+.note { background: var(--note); color: var(--note-ink); border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; flex: 1 1 260px; max-width: 470px; }
+.note b { display: block; margin-bottom: 2px; }
+footer.f { color: var(--ink2); font-size: 13px; }
+</style>
+
+<div class="page">
+
+<header class="intro">
+  <h1>Settl wireframes</h1>
+  <p>Low-fidelity wireframes for the Settl MVP: 14 screens at 1440 × 900, covering onboarding with a bank connection, matching, exceptions, month-end close and the Ask Settl assistant. Layout and content only. Colour, type and polish come in the high-fidelity pass.</p>
+  <div class="legend">
+    <span class="pill">✓ Status pill</span>
+    <span class="ctl ai sm">✦ Dashed = Ask Settl (AI)</span>
+    <span class="ph" style="height:32px;padding:0 12px">Dashed grey = placeholder</span>
+    <span class="note" style="flex:none;padding:6px 12px">Yellow = design rationale (not part of the UI)</span>
+  </div>
+  <nav class="index" aria-label="Screens">
+    <a href="#b2">1 · Connect bank</a><a href="#s2">2 · Column mapping</a><a href="#b4">3 · Add records</a><a href="#b5">4 · Review</a><a href="#s3">5 · Your score</a><a href="#s4">6 · Overview</a><a href="#s5">7 · Transactions</a><a href="#s6">8 · Reconcile</a><a href="#s7">9 · Exceptions</a><a href="#s8">10 · Sources</a><a href="#s9">11 · Month-end close</a><a href="#s10">12 · AI permission</a><a href="#s11">13 · Ask Settl panel</a><a href="#p2">14 · Settings</a>
+  </nav>
+</header>
+
+<!-- 1 Connect bank -->
+<section class="screen" id="b2">
+  <div class="sh"><h2>1 · Connect your bank</h2><span>Onboarding, step 1 of 3 · demo uses a sample bank feed</span></div>
+  <div class="scroller"><div class="frame" style="flex-direction:column">
+    <div class="top"><div class="logo" style="padding:0"><span class="lm"></span>settl</div><div data-steps="1"></div><span class="ctl ghost">Save and exit</span></div>
+    <div class="row" style="flex:1;padding:44px 120px;gap:48px">
+      <div class="stack g" style="gap:18px;max-width:660px">
+        <div class="stack" style="gap:6px"><span class="num" style="font-size:32px">Connect your bank</span><span class="mut" style="font-size:15px">Settl reads your transactions through India's Account Aggregator network. You approve access in your Account Aggregator app. Settl never sees your banking password.</span></div>
+        <div class="row" style="gap:12px">
+          <div class="stack g" style="gap:6px"><span class="lbl">What should we call you?</span><span class="ctl" style="color:var(--ink)">Karthik</span></div>
+          <div class="stack g" style="gap:6px"><span class="lbl">Business name (optional)</span><span class="ctl" style="color:var(--ink)">Karthik Textiles</span></div>
+        </div>
+        <div class="stack" style="gap:8px"><span class="lbl">Choose your bank</span>
+          <div class="row" style="gap:10px;flex-wrap:wrap">
+            <span class="ctl" style="border:2px solid var(--ink);color:var(--ink);font-weight:700;width:150px;justify-content:center">HDFC Bank</span><span class="ctl" style="width:150px;justify-content:center">ICICI Bank</span><span class="ctl" style="width:150px;justify-content:center">SBI</span><span class="ctl" style="width:150px;justify-content:center">Axis Bank</span><span class="ctl" style="width:150px;justify-content:center">Kotak</span><span class="ctl" style="width:150px;justify-content:center">Other bank ▾</span>
+          </div>
+        </div>
+        <div class="row" style="gap:12px">
+          <div class="stack g" style="gap:6px"><span class="lbl">Mobile number linked to your bank</span><span class="ctl" style="color:var(--ink3)">+91 ••••• ••••0</span></div>
+          <div class="stack g" style="gap:6px"><span class="lbl">Fetch transactions from</span><span class="ctl" style="justify-content:space-between">Last 6 months <span>▾</span></span></div>
+        </div>
+        <span class="ctl pri" style="height:48px;align-self:flex-start;padding:0 22px">Connect HDFC Bank</span>
+        <div class="flexr" style="gap:12px"><span style="height:1px;background:var(--line);flex:1"></span><span class="mut">or</span><span style="height:1px;background:var(--line);flex:1"></span></div>
+        <div class="between"><span class="mut">Bank not on Account Aggregator, or prefer files?</span><span class="ctl">Upload a statement instead</span></div>
+      </div>
+      <div class="card" style="width:360px;flex:none;background:var(--soft);align-self:flex-start;gap:14px">
+        <span class="h3">What happens next</span>
+        <div class="flexr" style="align-items:flex-start;flex-wrap:nowrap"><span class="av" style="width:26px;height:26px">1</span><span class="mut">You get an OTP from your Account Aggregator app.</span></div>
+        <div class="flexr" style="align-items:flex-start;flex-wrap:nowrap"><span class="av" style="width:26px;height:26px">2</span><span class="mut">You approve which accounts and months Settl can read.</span></div>
+        <div class="flexr" style="align-items:flex-start;flex-wrap:nowrap"><span class="av" style="width:26px;height:26px">3</span><span class="mut">Transactions appear in Settl and sync every day.</span></div>
+        <span class="pill" style="align-self:flex-start">Demo connects to a sample bank</span>
+      </div>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>A name, not an account</b>Two light fields personalise the dashboard ("Good morning, Arjun") and reports. Both are saved only in this browser.</div>
+    <div class="note"><b>No credentials, ever</b>The user picks a bank and a mobile number. Approval happens in the Account Aggregator app, which is how the real system works.</div>
+    <div class="note"><b>Fallback in plain sight</b>"Upload a statement instead" covers banks without Account Aggregator and people who prefer files.</div>
+    <div class="note"><b>Honest demo</b>The portfolio version connects to a sample feed and says so. A real launch needs a licensed Account Aggregator partner.</div>
+  </div>
+</section>
+
+<!-- 2 Mapping -->
+<section class="screen" id="s2">
+  <div class="sh"><h2>2 · Check the columns</h2><span>Fallback: only after "Upload a statement instead", when Settl doesn't recognise the format</span></div>
+  <div class="scroller"><div class="frame" style="flex-direction:column">
+    <div class="top"><div class="logo" style="padding:0"><span class="lm"></span>settl</div><div data-steps="1"></div><span class="ctl ghost">Save and exit</span></div>
+    <div class="stack" style="flex:1;padding:36px 64px;gap:20px">
+      <div class="between"><div class="stack" style="gap:4px"><span class="num" style="font-size:28px">We read 212 transactions from Cosmos_Bank_Oct.xlsx</span><span class="mut" style="font-size:15px">Check that each column is labelled correctly. We guessed 5 of 6.</span></div><span class="ctl">Replace file</span></div>
+      <div class="card" style="padding:16px;gap:0">
+        <div class="row" style="gap:12px">
+          <div class="mapcol"><span class="ctl">Date <span>▾</span></span><span class="pill" style="align-self:flex-start">Auto-detected</span><div class="cell">01/10/2026</div><div class="cell">01/10/2026</div><div class="cell">02/10/2026</div><div class="cell">02/10/2026</div><div class="cell">03/10/2026</div></div>
+          <div class="mapcol" style="flex:3"><span class="ctl">Description <span>▾</span></span><span class="pill" style="align-self:flex-start">Auto-detected</span><div class="cell">UPI/430912345678/MEERA TEXTILES/okaxis</div><div class="cell">NEFT/N306261234567/RAZORPAY SOFTWARE</div><div class="cell">ATW-512345XXXX-CASH WDL</div><div class="cell">IMPS/P2A/KAVYA BOUTIQUE/430998</div><div class="cell">ACH D-BESCOM ELECTRICITY</div></div>
+          <div class="mapcol"><span class="ctl">Reference <span>▾</span></span><span class="pill" style="align-self:flex-start">Auto-detected</span><div class="cell">430912345678</div><div class="cell">N306261234567</div><div class="cell">—</div><div class="cell">430998112201</div><div class="cell">BESC88213</div></div>
+          <div class="mapcol"><span class="ctl">Withdrawal <span>▾</span></span><span class="pill" style="align-self:flex-start">Auto-detected</span><div class="cell">—</div><div class="cell">—</div><div class="cell">10,000.00</div><div class="cell">—</div><div class="cell">6,240.00</div></div>
+          <div class="mapcol"><span class="ctl">Deposit <span>▾</span></span><span class="pill" style="align-self:flex-start">Auto-detected</span><div class="cell">310.00</div><div class="cell">71,215.00</div><div class="cell">—</div><div class="cell">12,400.00</div><div class="cell">—</div></div>
+          <div class="mapcol"><span class="ctl" style="border:2px solid var(--ink);color:var(--ink);font-weight:700">Choose… <span>▾</span></span><span class="pill solid" style="align-self:flex-start">Needs you</span><div class="cell">6,12,710.00</div><div class="cell">6,83,925.00</div><div class="cell">6,73,925.00</div><div class="cell">6,86,325.00</div><div class="cell">6,80,085.00</div></div>
+        </div>
+      </div>
+      <div class="between"><div class="flexr mut"><span class="ic"></span>Settl remembers this format, so you won't see this screen again for this bank.</div><div class="flexr"><span class="ctl">Back</span><span class="ctl pri">Looks right, continue</span></div></div>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Show the real file</b>Users check mapping by looking at their own rows, not abstract field names.</div>
+    <div class="note"><b>Only ask about the unknown</b>Five columns are pre-filled, and the one that needs a decision is visually loud ("Balance" here).</div>
+    <div class="note"><b>One-time cost</b>Settl saves the mapping automatically, so the next upload from this bank skips this screen.</div>
+  </div>
+</section>
+
+<!-- 4 Records -->
+<section class="screen" id="b4">
+  <div class="sh"><h2>3 · Add your records</h2><span>Onboarding, step 2 of 3</span></div>
+  <div class="scroller"><div class="frame" style="flex-direction:column">
+    <div class="top"><div class="logo" style="padding:0"><span class="lm"></span>settl</div><div data-steps="2"></div><span class="ctl ghost">Save and exit</span></div>
+    <div class="stack" style="flex:1;padding:40px 160px;gap:20px">
+      <div class="stack" style="gap:6px"><span class="num" style="font-size:32px">Add your records</span><span class="mut" style="font-size:15px">Invoices, bills, sales ledger or gateway reports. Settl compares them with your bank to find what's matched and what's missing.</span></div>
+      <div class="drop" style="height:200px"><span class="ph" style="width:44px;height:44px;border-radius:12px">icon</span><b>Drop your records here</b><span class="mut">Excel, CSV or PDF exports from Tally, Zoho, Vyapar or your own spreadsheet</span><span class="ctl sm">Choose files</span></div>
+      <div class="between" style="border:1.5px dashed var(--ink2);border-radius:12px;padding:12px 14px;background:var(--soft)"><div class="stack" style="gap:0"><b>Use Razorpay or Cashfree?</b><span class="mut">Add the settlement report so Settl can match payouts to orders and explain fees.</span></div><span class="ctl sm">How to download it</span></div>
+      <div class="stack" style="gap:8px">
+        <div class="between" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px"><div class="stack" style="gap:0"><b>Sales ledger Oct.xlsx</b><span class="mut">Records · 386 entries · 1–31 Oct</span></div><span class="pill">✓ Read</span></div>
+        <div class="between" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px"><div class="stack" style="gap:0"><b>razorpay_settlements_oct.csv</b><span class="mut">Razorpay report · 18 payouts · 1–28 Oct</span></div><span class="pill">✓ Read</span></div>
+      </div>
+      <div class="flexr mut"><span class="ic"></span>Your files are read in this browser and never uploaded to Settl's servers.</div>
+      <div class="between"><span class="ctl ghost">Skip for now</span><div class="flexr"><span class="ctl">Back</span><span class="ctl pri">Continue</span></div></div>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Gateway nudge</b>Gateway payouts can't be matched without the settlement report, so the screen asks for it directly.</div>
+    <div class="note"><b>Skippable, with a cost</b>"Skip for now" leads to bank-only insights. Matching appears once records are added.</div>
+    <div class="note"><b>Instant feedback per file</b>Each file shows what Settl read (type, rows, dates), so a wrong upload is caught before matching.</div>
+  </div>
+</section>
+
+<!-- 5 Review -->
+<section class="screen" id="b5">
+  <div class="sh"><h2>4 · Review</h2><span>Onboarding, step 3 of 3: last check before matching</span></div>
+  <div class="scroller"><div class="frame" style="flex-direction:column">
+    <div class="top"><div class="logo" style="padding:0"><span class="lm"></span>settl</div><div data-steps="3"></div><span class="ctl ghost">Save and exit</span></div>
+    <div class="stack" style="flex:1;padding:40px 160px;gap:20px">
+      <div class="between"><div class="stack" style="gap:6px"><span class="num" style="font-size:32px">Ready to match</span><span class="mut" style="font-size:15px">Check what Settl will compare. You can add more later.</span></div><div class="stack" style="gap:6px"><span class="lbl">Period</span><span class="ctl" style="justify-content:space-between;width:220px">October 2026 <span>▾</span></span></div></div>
+      <div class="card" style="padding:0 16px"><table class="t"><thead><tr><th>Source</th><th>Side</th><th>How</th><th>Covers</th><th class="r">Items</th></tr></thead><tbody>
+        <tr><td><b>HDFC Current ••4821</b></td><td>Bank</td><td>Connected · syncs daily</td><td>1–31 Oct</td><td class="r">471</td></tr>
+        <tr><td><b>Sales ledger Oct.xlsx</b></td><td>Your records</td><td>Uploaded</td><td>1–31 Oct</td><td class="r">386</td></tr>
+        <tr><td><b>Razorpay settlement report</b></td><td>Your records</td><td>Uploaded</td><td>1–28 Oct</td><td class="r">18</td></tr>
+      </tbody></table></div>
+      <div class="between" style="border:1px solid var(--ink3);border-radius:12px;padding:12px 14px"><div class="flexr"><span class="pill">! Heads up</span><span>The Razorpay report ends on 28 Oct. Payouts after that will show as pending.</span></div><span class="ctl sm">Replace report</span></div>
+      <div class="flexr"><span class="ctl sm ghost">+ Add another bank</span><span class="ctl sm ghost">+ Add more records</span></div>
+      <div class="between" style="margin-top:auto"><span class="ctl">Back</span><span class="ctl pri" style="height:48px;padding:0 22px">Match October</span></div>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Catch gaps before matching</b>Coverage dates sit side by side, so a short report is flagged now instead of producing confusing results.</div>
+    <div class="note"><b>Bank vs records, in plain words</b>The "Side" column teaches the two-sided idea without jargon.</div>
+    <div class="note"><b>One period at a time</b>Matching one month keeps the first result fast and easy to understand.</div>
+  </div>
+</section>
+
+<!-- 6 Score -->
+<section class="screen" id="s3">
+  <div class="sh"><h2>5 · Your score</h2><span>The "aha" moment after matching runs</span></div>
+  <div class="scroller"><div class="frame" style="flex-direction:column">
+    <div class="top"><div class="logo" style="padding:0"><span class="lm"></span>settl</div><div data-steps="4"></div><span class="ctl ghost">Go to overview</span></div>
+    <div class="stack" style="flex:1;padding:48px 140px;gap:28px;align-items:center">
+      <div class="row" style="gap:40px;align-items:center">
+        <div class="ring">87%</div>
+        <div class="stack" style="gap:8px;max-width:520px"><span class="num" style="font-size:34px">412 of 471 transactions matched automatically</span><span class="mut" style="font-size:16px">That's October for HDFC ••4821 against your sales ledger. 59 need a look, and most take one click.</span></div>
+      </div>
+      <div class="row" style="width:100%">
+        <div class="card g"><span class="lbl">Matched</span><span class="num">412</span><span class="mut">Bank and records agree</span></div>
+        <div class="card g"><span class="lbl">Suggested</span><span class="num">32</span><span class="mut">Likely matches to confirm</span></div>
+        <div class="card g"><span class="lbl">Needs attention</span><span class="num">14</span><span class="mut">Duplicates, failed, short</span></div>
+        <div class="card g"><span class="lbl">Unmatched</span><span class="num">13</span><span class="mut">Nothing to match yet</span></div>
+      </div>
+      <div class="flexr"><span class="ctl pri" style="height:48px;padding:0 22px">Review 32 suggestions</span><span class="ctl" style="height:48px">Go to overview</span></div>
+      <div class="aibox" style="width:640px"><span class="aih">✦ Ask Settl</span><span>Want to know what's in the 14 items that need attention?</span><div class="flexr"><span class="ctl sm ai">Explain the 14 items</span><span class="ctl sm ai">Which clients haven't paid?</span></div></div>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Lead with progress</b>87% matched comes first. Problems are framed as "59 need a look", not "59 errors".</div>
+    <div class="note"><b>Numbers add up</b>412 + 32 + 14 + 13 = 471, so the user can trust the totals at a glance.</div>
+    <div class="note"><b>One clear next step</b>A single primary action leads straight into the review flow.</div>
+  </div>
+</section>
+
+<!-- 4 Overview -->
+<section class="screen" id="s4">
+  <div class="sh"><h2>6 · Overview</h2><span>Home: how healthy are my books right now?</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Overview"></div>
+    <div class="col"><div data-top="Good morning, Karthik|October 2026 · All accounts"></div>
+      <main class="c">
+        <div class="row">
+          <div class="card g"><span class="lbl">Reconciled</span><span class="num">87%</span><div class="bar"><span style="width:87%"></span></div><span class="mut">+6 pts vs September</span></div>
+          <div class="card g"><span class="lbl">Unmatched amount</span><span class="num">₹1,24,380</span><span class="mut">38 transactions</span></div>
+          <div class="card g"><span class="lbl">Pending payouts</span><span class="num">6</span><span class="mut">₹2,18,900 expected by 5 Nov</span></div>
+          <div class="card g"><span class="lbl">Needs attention</span><span class="num">14</span><span class="mut">4 duplicates · 7 failed · 3 short</span></div>
+        </div>
+        <div class="aibox"><div class="between"><span class="aih">✦ Ask Settl noticed</span><span class="mut">Based on October data you shared</span></div><span>Your HDFC balance is ₹12,450 off. A delayed Cashfree payout (₹9,800), unbooked Razorpay fees (₹2,340) and one duplicate UPI entry (₹310) explain all of it.</span><div class="flexr"><span class="ctl sm pri">Review 3 items</span><span class="ctl sm ghost">Explain more</span></div></div>
+        <div class="row" style="flex:1">
+          <div class="card g" style="flex:2"><div class="between"><span class="h3">Money in vs money out</span><span class="ctl sm">Weekly ▾</span></div><div class="ph" style="flex:1">Bar chart: money in vs out per week, with net line</div></div>
+          <div class="card g"><div class="between"><span class="h3">Needs attention</span><span class="mut"><u>View all</u></span></div>
+            <div class="stack" style="gap:0">
+              <div class="between" style="height:52px;border-bottom:1px solid var(--line)"><div class="stack" style="gap:0"><b>Razorpay payout short</b><span class="mut">₹2,340 · 2 Nov</span></div><span class="pill">! Short</span></div>
+              <div class="between" style="height:52px;border-bottom:1px solid var(--line)"><div class="stack" style="gap:0"><b>Duplicate UPI entry</b><span class="mut">₹310 · Meera Textiles</span></div><span class="pill">! Duplicate</span></div>
+              <div class="between" style="height:52px;border-bottom:1px solid var(--line)"><div class="stack" style="gap:0"><b>7 failed card payments</b><span class="mut">₹18,650 · Cashfree</span></div><span class="pill">✕ Failed</span></div>
+              <div class="between" style="height:52px"><div class="stack" style="gap:0"><b>Payout not received</b><span class="mut">₹9,800 · due 1 Nov</span></div><span class="pill">◷ Pending</span></div>
+            </div></div>
+        </div>
+      </main>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Summary before detail</b>Four numbers answer "am I OK?" before any chart or table.</div>
+    <div class="note"><b>The AI earns its place</b>Ask Settl appears as one proactive insight that explains a real gap, with actions attached. It isn't a chat box sitting there by default.</div>
+    <div class="note"><b>Attention list is short</b>A maximum of four items, sorted by money at risk. The full list lives in Exceptions.</div>
+  </div>
+</section>
+
+<!-- 5 Transactions -->
+<section class="screen" id="s5">
+  <div class="sh"><h2>7 · Transactions</h2><span>One ledger across every source, with a detail drawer</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Transactions"></div>
+    <div class="col"><div data-top="Transactions|471 in October"></div>
+      <div class="row" style="flex:1;gap:0;min-height:0">
+        <main class="c">
+          <div class="between"><div class="flexr"><span class="ctl search" style="width:300px">Search name, amount or reference</span><span class="ctl">Source: All ▾</span><span class="ctl">Status: All ▾</span><span class="ctl">Amount ▾</span><span class="ctl ghost">Clear</span></div><span class="ctl">Export</span></div>
+          <div class="tabs"><span class="tab on">All 471</span><span class="tab">Money in 298</span><span class="tab">Money out 173</span><span class="tab">Saved: Razorpay only</span></div>
+          <table class="t"><thead><tr><th>Date</th><th>Description</th><th>Source</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody data-rows="10"></tbody></table>
+        </main>
+        <aside class="panel">
+          <div class="ph-h"><span class="h3">Transaction</span><span class="ctl sm ghost">✕</span></div>
+          <div class="stack" style="padding:20px;gap:16px">
+            <div class="stack" style="gap:4px"><span class="num">−₹18,500.00</span><span class="mut">NEFT · Shree Packaging · 01 Nov · ICICI ••0193</span><span class="pill" style="align-self:flex-start">◐ Partial</span></div>
+            <div class="card" style="padding:14px;background:var(--soft)"><span class="lbl">Matched to</span><b>Bill #SP-1182 · ₹18,850.00</b><span class="mut">Difference ₹350 · likely bank charges</span><div class="flexr"><span class="ctl sm">Book ₹350 as charges</span><span class="ctl sm ghost">Unlink</span></div></div>
+            <div class="stack" style="gap:6px"><span class="lbl">Details</span><div class="between mut"><span>Reference</span><span>N305261198822</span></div><div class="between mut"><span>Branch</span><span>Bengaluru</span></div><div class="between mut"><span>Imported</span><span>HDFC_Oct2026.xlsx</span></div></div>
+            <div class="stack" style="gap:6px"><span class="lbl">Note</span><span class="ctl" style="color:var(--ink3)">Add a note for your accountant</span></div>
+            <span class="ctl ai" style="align-self:flex-start">✦ Explain this transaction</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Drawer, not a new page</b>Opening a row keeps the list in view, so checking 20 transactions doesn't mean 20 back-clicks.</div>
+    <div class="note"><b>Fix in place</b>The partial match shows its difference and the most likely fix right in the drawer.</div>
+    <div class="note"><b>Search how people think</b>One field accepts a name, an amount ("18500") or a UTR reference.</div>
+  </div>
+</section>
+
+<!-- 6 Reconcile -->
+<section class="screen" id="s6">
+  <div class="sh"><h2>8 · Reconcile</h2><span>Review suggested matches: queue on the left, comparison in the centre</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Reconcile"></div>
+    <div class="col"><div data-top="Reconcile|October · HDFC ••4821 vs sales ledger"></div>
+      <main class="c">
+        <div class="between"><div class="tabs" style="border:0"><span class="tab on">Suggested 32</span><span class="tab">Only in bank 13</span><span class="tab">Only in records 9</span></div><div class="flexr"><span class="mut">24 suggestions are 90% or more</span><span class="ctl pri">Accept 24 high-confidence</span></div></div>
+        <div class="row" style="flex:1">
+          <div class="stack" style="width:340px;flex:none;gap:8px">
+            <div class="qi on"><div class="between"><b>Razorpay settlement</b><span class="pill">96%</span></div><span class="mut">₹48,660 ↔ payout pout_Nx81</span></div>
+            <div class="qi"><div class="between"><b>Kavya Boutique</b><span class="pill">94%</span></div><span class="mut">₹12,400 ↔ Invoice #INV-2291</span></div>
+            <div class="qi"><div class="between"><b>Shree Packaging</b><span class="pill">88%</span></div><span class="mut">−₹18,500 ↔ Bill #SP-1182</span></div>
+            <div class="qi"><div class="between"><b>Cash deposit</b><span class="pill">71%</span></div><span class="mut">₹25,000 ↔ 3 cash sales</span></div>
+            <div class="qi"><div class="between"><b>UPI · R. Menon</b><span class="pill">64%</span></div><span class="mut">₹4,999 ↔ Invoice #INV-2287</span></div>
+            <span class="mut" style="text-align:center">27 more</span>
+          </div>
+          <div class="card g" style="gap:18px">
+            <div class="between"><span class="h3">Suggested match · 96% confidence</span><span class="mut">1 of 32</span></div>
+            <div class="side-by">
+              <div class="rec"><span class="lbl">Bank</span><span class="num" style="font-size:24px">₹48,660.00</span><span class="mut">02 Nov · HDFC ••4821</span><span class="mut">NEFT/N306261234567/RAZORPAY SOFTWARE</span></div>
+              <div class="link"><span class="ph" style="width:40px;height:40px;border-radius:50%">↔</span><span class="mut">matched</span></div>
+              <div class="rec"><span class="lbl">Your records</span><span class="num" style="font-size:24px">₹51,000.00</span><span class="mut">01 Nov · Razorpay payout pout_Nx81</span><span class="mut">34 orders</span></div>
+            </div>
+            <div class="stack" style="gap:8px"><span class="lbl">Why we think this matches</span><div class="flexr"><span class="pill">✓ Payout ID in description</span><span class="pill">✓ Date within 1 day</span><span class="pill">◐ Amount differs by ₹2,340</span></div></div>
+            <div class="card" style="background:var(--soft);padding:14px"><b>₹2,340 difference = Razorpay fee ₹1,983 + GST ₹357</b><span class="mut">Taken from the settlement report you uploaded.</span></div>
+            <div class="between"><span class="ctl ai">✦ Explain this match</span><div class="flexr"><span class="ctl">Not a match</span><span class="ctl">Match differently</span><span class="ctl pri">Accept and book fees</span></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Bulk first, detail second</b>"Accept 24 high-confidence" clears most of the queue in one click. Only doubtful ones need a look.</div>
+    <div class="note"><b>Show the reasoning</b>Signal chips explain the score, so users trust the rules instead of a black box.</div>
+    <div class="note"><b>Difference explained, not just flagged</b>The fee breakdown turns a scary mismatch into an expected cost.</div>
+  </div>
+</section>
+
+<!-- 7 Exceptions -->
+<section class="screen" id="s7">
+  <div class="sh"><h2>9 · Exceptions</h2><span>An inbox for problems that need a decision</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Exceptions"></div>
+    <div class="col"><div data-top="Exceptions|14 open · ₹23,960 at stake"></div>
+      <main class="c">
+        <div class="tabs"><span class="tab on">All 14</span><span class="tab">Duplicates 4</span><span class="tab">Failed payments 7</span><span class="tab">Short payouts 3</span><span class="tab">Resolved 41</span></div>
+        <div class="row" style="flex:1">
+          <div class="card" style="width:460px;flex:none;padding:0;gap:0">
+            <div class="between" style="height:64px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--fill)"><div class="stack" style="gap:0"><b>Razorpay payout short</b><span class="mut">2 Nov · ₹2,340</span></div><span class="pill">! Short</span></div>
+            <div class="between" style="height:64px;padding:0 16px;border-bottom:1px solid var(--line)"><div class="stack" style="gap:0"><b>Duplicate UPI entry</b><span class="mut">2 Nov · ₹310 · Meera Textiles</span></div><span class="pill">! Duplicate</span></div>
+            <div class="between" style="height:64px;padding:0 16px;border-bottom:1px solid var(--line)"><div class="stack" style="gap:0"><b>Card payment failed</b><span class="mut">28 Oct · ₹2,900 · Order #4398</span></div><span class="pill">✕ Failed</span></div>
+            <div class="between" style="height:64px;padding:0 16px;border-bottom:1px solid var(--line)"><div class="stack" style="gap:0"><b>Card payment failed</b><span class="mut">27 Oct · ₹1,450 · Order #4391</span></div><span class="pill">✕ Failed</span></div>
+            <div class="between" style="height:64px;padding:0 16px"><div class="stack" style="gap:0"><b>Duplicate invoice entry</b><span class="mut">25 Oct · ₹5,600 · INV-2270</span></div><span class="pill">! Duplicate</span></div>
+          </div>
+          <div class="card g" style="gap:16px">
+            <div class="stack" style="gap:4px"><span class="num" style="font-size:24px">Razorpay payout arrived ₹2,340 short</span><span class="mut">Expected ₹51,000 for 34 orders. ₹48,660 reached HDFC on 2 Nov.</span></div>
+            <div class="aibox"><span class="aih">✦ Ask Settl</span><span>This matches Razorpay's standard 2% fee plus 18% GST on 34 orders. The same pattern appeared in your last 6 payouts.</span><span class="flexr"><span class="cite">pout_Nx81</span><span class="cite">Settlement report · 2 Nov</span></span></div>
+            <div class="stack" style="gap:8px"><span class="lbl">How should we resolve it?</span>
+              <div class="opt on"><i></i><div><b>Book ₹2,340 as gateway fees</b><span class="mut">Recommended. Adds an expense entry for your accountant.</span></div></div>
+              <div class="opt"><i></i><div><b>Mark as a refund to a customer</b><span class="mut">Link it to a refunded order.</span></div></div>
+              <div class="opt"><i></i><div><b>Still waiting for the rest</b><span class="mut">Remind me in 3 days.</span></div></div>
+            </div>
+            <div class="between"><div class="flexr mut"><span class="t"><span class="cb"></span></span>Always book Razorpay fees automatically</div><div class="flexr"><span class="ctl ghost">Ignore</span><span class="ctl pri">Resolve</span></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Inbox mental model</b>A list on the left and a decision on the right. Work through it like email until it's empty.</div>
+    <div class="note"><b>Recommend, don't decide</b>The likely fix is pre-selected and labelled, but nothing changes until the user clicks Resolve.</div>
+    <div class="note"><b>Turn fixes into rules</b>"Always book Razorpay fees" stops the same exception coming back every month.</div>
+  </div>
+</section>
+
+<!-- 8 Sources -->
+<section class="screen" id="s8">
+  <div class="sh"><h2>10 · Sources</h2><span>Where the data comes from, and what's missing</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Sources"></div>
+    <div class="col"><div data-top="Sources|6 connected · last import today"></div>
+      <main class="c">
+        <div class="between"><span class="mut">Each bar shows which months are covered. A dashed gap means a missing statement.</span><span class="ctl pri">+ Add source</span></div>
+        <div class="row">
+          <div class="srcc"><div class="flexr"><span class="av" style="border-radius:8px">HD</span><div class="stack" style="gap:0"><b>HDFC Current ••4821</b><span class="mut">Bank · connected, syncs daily</span></div></div><div class="cov"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="between mut"><span>May–Oct</span><span>Synced today</span></div><span class="ctl sm" style="align-self:flex-start">Manage connection</span></div>
+          <div class="srcc"><div class="flexr"><span class="av" style="border-radius:8px">IC</span><div class="stack" style="gap:0"><b>ICICI Savings ••0193</b><span class="mut">Bank · CSV</span></div></div><div class="cov"><span></span><span></span><span></span><span class="gap"></span><span></span><span></span></div><div class="between mut"><span>August missing</span><span>2 days ago</span></div><span class="ctl sm" style="align-self:flex-start;border:2px solid var(--ink);color:var(--ink);font-weight:700">Upload August</span></div>
+          <div class="srcc"><div class="flexr"><span class="av" style="border-radius:8px">RP</span><div class="stack" style="gap:0"><b>Razorpay</b><span class="mut">Gateway · settlement report</span></div></div><div class="cov"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="between mut"><span>May–Oct</span><span>Imported today</span></div><span class="ctl sm" style="align-self:flex-start">Upload report</span></div>
+        </div>
+        <div class="row">
+          <div class="srcc"><div class="flexr"><span class="av" style="border-radius:8px">CF</span><div class="stack" style="gap:0"><b>Cashfree</b><span class="mut">Gateway · payouts</span></div></div><div class="cov"><span></span><span></span><span></span><span></span><span></span><span class="gap"></span></div><div class="between mut"><span>October missing</span><span>1 month ago</span></div><span class="ctl sm" style="align-self:flex-start">Upload October</span></div>
+          <div class="srcc"><div class="flexr"><span class="av" style="border-radius:8px">XL</span><div class="stack" style="gap:0"><b>Sales ledger.xlsx</b><span class="mut">Your records · invoices</span></div></div><div class="cov"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="between mut"><span>May–Oct</span><span>Imported today</span></div><span class="ctl sm" style="align-self:flex-start">Replace file</span></div>
+          <div class="srcc" style="border-style:dashed;align-items:center;justify-content:center"><span class="ph" style="width:40px;height:40px;border-radius:50%">+</span><b>Add a source</b><span class="mut" style="text-align:center">Bank, UPI, gateway, Tally export or spreadsheet</span></div>
+        </div>
+        <div class="card" style="padding:0 16px"><table class="t"><thead><tr><th>Import</th><th>Source</th><th>Rows</th><th>New</th><th>Skipped as already imported</th><th class="r">When</th></tr></thead><tbody>
+          <tr><td>Daily sync</td><td>HDFC ••4821</td><td>471</td><td>458</td><td>13</td><td class="r">Today, 9:12</td></tr>
+          <tr><td>settlements_oct.csv</td><td>Razorpay</td><td>18</td><td>18</td><td>0</td><td class="r">Today, 9:14</td></tr>
+        </tbody></table></div>
+      </main>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Coverage, not just a list</b>Month bars make missing statements obvious. A gap is the most common reason reconciliation fails.</div>
+    <div class="note"><b>Next action on every card</b>Each source says exactly what to upload next ("Upload August").</div>
+    <div class="note"><b>Overlaps handled</b>The import log shows rows skipped as already imported, so re-uploading a file is safe.</div>
+  </div>
+</section>
+
+<!-- 9 Close -->
+<section class="screen" id="s9">
+  <div class="sh"><h2>11 · Month-end close</h2><span>Reports › Close October</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Reports"></div>
+    <div class="col"><div data-top="Close October 2026|3 of 5 steps done"></div>
+      <main class="c">
+        <div class="row" style="flex:1">
+          <div class="card g" style="flex:3;gap:0">
+            <span class="h3" style="margin-bottom:6px">Close checklist</span>
+            <div class="ck"><span class="bx done">✓</span><div class="stack g" style="gap:0"><b>All statements imported</b><span class="mut">5 sources cover October</span></div></div>
+            <div class="ck"><span class="bx done">✓</span><div class="stack g" style="gap:0"><b>Suggested matches reviewed</b><span class="mut">32 of 32</span></div></div>
+            <div class="ck"><span class="bx done">✓</span><div class="stack g" style="gap:0"><b>Pending payouts checked</b><span class="mut">6 carried to November</span></div></div>
+            <div class="ck"><span class="bx">!</span><div class="stack g" style="gap:0"><b>3 exceptions still open</b><span class="mut">₹2,650 unresolved</span></div><span class="ctl sm">Resolve</span></div>
+            <div class="ck" style="border:0"><span class="bx"></span><div class="stack g" style="gap:0"><b>Lock October</b><span class="mut">Prevents changes. You can unlock with a note.</span></div><span class="ctl sm pri" style="opacity:.4">Lock period</span></div>
+          </div>
+          <div class="stack" style="flex:2;gap:16px">
+            <div class="card"><span class="h3">October summary</span>
+              <div class="between"><span class="mut">Opening balance</span><b>₹6,12,400</b></div>
+              <div class="between"><span class="mut">Money in</span><b>₹14,86,250</b></div>
+              <div class="between"><span class="mut">Money out</span><b>−₹12,56,500</b></div>
+              <div class="between" style="border-top:1px solid var(--line);padding-top:10px"><span class="h3">Closing balance</span><span class="num" style="font-size:22px">₹8,42,150</span></div>
+              <div class="between"><span class="mut">Reconciled</span><b>97%</b></div>
+            </div>
+            <div class="card"><div class="between"><span class="h3">Audit trail</span><span class="mut"><u>View all</u></span></div>
+              <div class="between mut"><span>Accepted 24 matches</span><span>Today 10:02</span></div>
+              <div class="between mut"><span>Booked ₹2,340 as gateway fees</span><span>Today 9:48</span></div>
+              <div class="between mut"><span>September unlocked: "late Cashfree payout"</span><span>3 Nov</span></div>
+            </div>
+            <div class="card"><span class="h3">Export</span><div class="flexr"><span class="ctl">PDF report</span><span class="ctl">CSV</span><span class="ctl">Tally XML</span></div></div>
+            <div class="aibox"><span class="aih">✦ Ask Settl</span><span>Draft a one-page summary of October for your CA, including open items and fees paid.</span><span class="ctl sm ai" style="align-self:flex-start">Write summary for CA</span></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>A checklist, not a report</b>Closing a month is a task. Steps show what's blocking and link straight to the fix.</div>
+    <div class="note"><b>Locking is deliberate</b>The lock stays disabled until blockers are cleared, and unlocking needs a note for the audit trail.</div>
+    <div class="note"><b>Speak the accountant's language</b>Tally XML export plus an AI-drafted CA summary fits how Indian SMBs actually hand over books.</div>
+  </div>
+</section>
+
+<!-- 10 Permission -->
+<section class="screen" id="s10">
+  <div class="sh"><h2>12 · Ask Settl permission</h2><span>Shown the first time someone asks Ask Settl a question</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Overview"></div>
+    <div class="col"><div data-top="Good morning, Karthik|October 2026 · All accounts"></div>
+      <main class="c"><div class="row"><div class="ph g" style="height:120px">Overview cards</div><div class="ph g" style="height:120px">Overview cards</div><div class="ph g" style="height:120px">Overview cards</div><div class="ph g" style="height:120px">Overview cards</div></div><div class="ph" style="flex:1">Overview content</div></main>
+    </div>
+    <div class="scrim">
+      <div class="modal">
+        <div class="flexr"><span class="ph" style="width:44px;height:44px;border-radius:12px;border-style:dashed;border-color:var(--ink2)">✦</span><span class="num" style="font-size:22px">Let Ask Settl read your transactions?</span></div>
+        <span class="mut" style="font-size:15px">To answer "Why is my HDFC balance off?", Ask Settl needs to read October transactions. They're sent securely to our AI provider to create the answer.</span>
+        <div class="row" style="gap:12px">
+          <div class="card g" style="padding:14px;background:var(--soft)"><span class="lbl">Shared</span><span class="mut">Date, amount, description and status of transactions in the period you're viewing</span></div>
+          <div class="card g" style="padding:14px;background:var(--soft)"><span class="lbl">Never shared</span><span class="mut">Your files, account numbers, passwords or other businesses' data</span></div>
+        </div>
+        <div class="stack" style="gap:8px"><span class="lbl">Allow access for</span>
+          <div class="opt"><i></i><div><b>Just this question</b></div></div>
+          <div class="opt on"><i></i><div><b>This session</b><span class="mut">Until you close Settl</span></div></div>
+          <div class="opt"><i></i><div><b>Always for Karthik Textiles</b><span class="mut">Change anytime in Settings</span></div></div>
+        </div>
+        <div class="between"><span class="mut"><u>How Ask Settl uses data</u></span><div class="flexr"><span class="ctl">Not now</span><span class="ctl pri">Allow and ask</span></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Ask at the moment of need</b>Permission is requested when the user asks a question, not during onboarding when they don't yet see the value.</div>
+    <div class="note"><b>Plain-language scope</b>"Shared" and "Never shared" sit side by side, so the trade-off is clear before deciding.</div>
+    <div class="note"><b>Graded trust</b>Three durations let cautious users try the AI once, without granting permanent access.</div>
+  </div>
+</section>
+
+<!-- 11 Ask Settl panel -->
+<section class="screen" id="s11">
+  <div class="sh"><h2>13 · Ask Settl panel</h2><span>Side panel, available on every screen</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Transactions"></div>
+    <div class="col"><div data-top="Transactions|Filtered by Ask Settl: 3 transactions"></div>
+      <main class="c">
+        <div class="flexr"><span class="pill solid">✦ Showing 3 items from Ask Settl ✕</span></div>
+        <table class="t"><thead><tr><th>Date</th><th>Description</th><th>Source</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>
+          <tr><td>02 Nov</td><td>Razorpay settlement · pout_Nx81</td><td>HDFC ••4821</td><td><span class="pill">◐ Partial</span></td><td class="r">₹48,660.00</td></tr>
+          <tr><td>02 Nov</td><td>UPI · Meera Textiles</td><td>UPI</td><td><span class="pill">! Duplicate</span></td><td class="r">₹310.00</td></tr>
+          <tr><td>31 Oct</td><td>Order #4471 · card</td><td>Cashfree</td><td><span class="pill">◷ Pending</span></td><td class="r">₹9,800.00</td></tr>
+        </tbody></table>
+        <div class="ph" style="flex:1">Rest of page</div>
+      </main>
+    </div>
+    <aside class="panel">
+      <div class="ph-h"><div class="flexr"><span class="h3">✦ Ask Settl</span></div><div class="flexr"><span class="ctl sm ghost">History</span><span class="ctl sm ghost">✕</span></div></div>
+      <div class="stack" style="flex:1;padding:20px;gap:12px">
+        <div class="bub u">Why is my HDFC balance ₹12,450 off for October?</div>
+        <div class="bub b"><span>Three items explain the full ₹12,450:</span>
+          <span>• ₹9,800 Cashfree payout still in transit <span class="cite">CF-4471</span></span>
+          <span>• ₹2,340 Razorpay fees not booked <span class="cite">pout_Nx81</span></span>
+          <span>• ₹310 UPI payment entered twice <span class="cite">UPI-88231</span></span>
+          <span class="mut">I've filtered Transactions to these 3 items.</span>
+          <div class="flexr"><span class="ctl sm">Book fees as expense</span><span class="ctl sm">Mark duplicate</span></div>
+          <span class="mut" style="font-size:12px">Actions ask you to confirm before anything changes.</span>
+        </div>
+        <div class="sp"></div>
+        <div class="flexr"><span class="ctl sm ai">Which clients haven't paid?</span><span class="ctl sm ai">Summarise October</span></div>
+        <div class="flexr"><span class="ctl g" style="color:var(--ink3)">Ask about your payments…</span><span class="ctl pri">Ask</span></div>
+        <span class="mut" style="font-size:12px">Answers use only your Settl data. Check figures before filing taxes.</span>
+      </div>
+    </aside>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Answers point to evidence</b>Every number links to the transactions behind it, and the page filters to show them.</div>
+    <div class="note"><b>A clean panel</b>No status chips: the panel is just the conversation. AI access can be changed in Settings.</div>
+    <div class="note"><b>AI suggests, user confirms</b>Action buttons open a confirmation step. The assistant never changes the books on its own.</div>
+  </div>
+</section>
+
+<!-- 14 Settings -->
+<section class="screen" id="p2">
+  <div class="sh"><h2>14 · Settings</h2><span>Business, your data, AI access and appearance</span></div>
+  <div class="scroller"><div class="frame">
+    <div data-side="Settings"></div>
+    <div class="col"><div data-top="Settings|Karthik Textiles"></div>
+      <main class="c">
+        <div class="row" style="flex:1">
+          <div class="stack" style="flex:3;gap:16px">
+            <div class="card"><span class="h3">Your data</span>
+              <span class="mut">Everything in Settl is stored only in this browser on this computer. Nothing is uploaded to Settl's servers.</span>
+              <div class="between"><div class="stack" style="gap:0"><b>Back up your data</b><span class="mut">Download a file you can restore on another computer.</span></div><span class="ctl sm">Download backup</span></div>
+              <div class="between"><div class="stack" style="gap:0"><b>Restore from a backup</b><span class="mut">Load a backup file you saved earlier.</span></div><span class="ctl sm">Choose file</span></div>
+              <div class="between"><div class="stack" style="gap:0"><b>Delete all data</b><span class="mut">Removes statements, matches and notes from this browser.</span></div><span class="ctl sm">Delete</span></div>
+            </div>
+          </div>
+          <div class="stack" style="flex:2;gap:16px">
+            <div class="card"><span class="h3">Business</span>
+              <div class="stack" style="gap:6px"><span class="lbl">Name</span><span class="ctl" style="color:var(--ink)">Karthik Textiles</span></div>
+              <div class="stack" style="gap:6px"><span class="lbl">Branches</span><span class="ctl" style="justify-content:space-between">Bengaluru, Mysuru, Hubli <span>▾</span></span></div>
+            </div>
+            <div class="aibox"><span class="aih">✦ Ask Settl access</span><span>Ask Settl can read your transactions for <b>this session</b>.</span><div class="flexr"><span class="ctl sm">Change</span><span class="ctl sm">Revoke access</span></div></div>
+            <div class="card"><span class="h3">Appearance</span><div class="flexr"><span class="pill solid">Dark</span><span class="pill">Light</span><span class="pill">Match system</span></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div></div>
+  <div class="notes">
+    <div class="note"><b>Browser-only, said plainly</b>"Your data" explains where everything lives and gives backup, restore and delete, since there's no account to sync from.</div>
+    <div class="note"><b>Revoke lives here</b>AI access moved out of the chat panel into one predictable place.</div>
+    <div class="note"><b>Later, not forgotten</b>Sign-in, team access and email alerts need a server, so they wait for a version after the MVP.</div>
+  </div>
+</section>
+
+<footer class="f">Settl is a concept project created for a product design portfolio. It is not affiliated with any existing company. All names and amounts are sample data.</footer>
+</div>
+
+<script>
+(function () {
+  var NAV = ["Overview", "Transactions", "Reconcile", "Exceptions", "Sources", "Reports"];
+  var COUNTS = { Reconcile: "32", Exceptions: "14" };
+  var STEPS = ["Connect bank", "Your records", "Review"];
+  document.querySelectorAll("[data-steps]").forEach(function (el) {
+    var cur = parseInt(el.getAttribute("data-steps"), 10);
+    el.outerHTML = '<div class="steps">' + STEPS.map(function (s, i) {
+      var n = i + 1, cls = n < cur ? " done" : (n === cur ? " on" : "");
+      return (i ? '<span class="dash"></span>' : "") + '<div class="step' + cls + '"><b>' + (n < cur ? "✓" : n) + "</b>" + s + "</div>";
+    }).join("") + "</div>";
+  });
+  document.querySelectorAll("[data-side]").forEach(function (el) {
+    var active = el.getAttribute("data-side");
+    var items = NAV.map(function (n) {
+      return '<div class="ni' + (n === active ? " on" : "") + '"><span class="ic"></span><span>' + n + "</span>" + (COUNTS[n] ? '<span class="cnt">' + COUNTS[n] + "</span>" : "") + "</div>";
+    }).join("");
+    el.outerHTML = '<aside class="side"><div class="logo"><span class="lm"></span>settl</div>' + items +
+      '<div class="sp"></div><div class="ni' + (active === "Settings" ? " on" : "") + '"><span class="ic"></span><span>Settings</span></div>' +
+      '<div class="biz"><span class="av">KT</span><div><b>Karthik Textiles</b><small>3 branches</small></div></div></aside>';
+  });
+  document.querySelectorAll("[data-top]").forEach(function (el) {
+    var p = el.getAttribute("data-top").split("|");
+    el.outerHTML = '<header class="top"><div><h1>' + p[0] + "</h1>" + (p[1] ? "<small>" + p[1] + "</small>" : "") +
+      '</div><div class="tr"><span class="ctl">Oct 2026 ▾</span><span class="ctl">All branches ▾</span><span class="ctl search">Search</span><span class="ctl ai">✦ Ask Settl</span><span class="av">AR</span></div></header>';
+  });
+  var ROWS = [
+    ["02 Nov", "Razorpay settlement · pout_Nx81", "HDFC ••4821", "✓ Matched", "₹48,660.00"],
+    ["02 Nov", "UPI · Meera Textiles", "UPI", "! Duplicate", "₹310.00"],
+    ["01 Nov", "NEFT · Shree Packaging", "ICICI ••0193", "◐ Partial", "−₹18,500.00", true],
+    ["31 Oct", "Order #4471 · card", "Cashfree", "◷ Pending", "₹9,800.00"],
+    ["31 Oct", "UPI · Kavya Boutique", "UPI", "✓ Matched", "₹12,400.00"],
+    ["30 Oct", "Salary · October (15 staff)", "HDFC ••4821", "✓ Matched", "−₹3,85,000.00"],
+    ["30 Oct", "Electricity · BESCOM", "HDFC ••4821", "— Unmatched", "−₹6,240.00"],
+    ["29 Oct", "Razorpay settlement · pout_Nw22", "HDFC ••4821", "✓ Matched", "₹71,215.00"],
+    ["28 Oct", "UPI refund · Order #4402", "UPI", "↩ Refund", "−₹1,150.00"],
+    ["28 Oct", "Card payment failed · #4398", "Cashfree", "✕ Failed", "₹2,900.00"]
+  ];
+  document.querySelectorAll("[data-rows]").forEach(function (tb) {
+    tb.innerHTML = ROWS.map(function (r) {
+      return "<tr" + (r[5] ? ' class="selr"' : "") + "><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + '</td><td><span class="pill">' + r[3] + '</span></td><td class="r">' + r[4] + "</td></tr>";
+    }).join("");
+  });
+})();
+</script>

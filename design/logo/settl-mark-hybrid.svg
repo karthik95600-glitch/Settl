@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="408" viewBox="0 0 472 408" fill="none">
+  <!-- Settl mark, hybrid: round ends, sharp corners. Grid: stroke 56, gap 32, pitch 88. -->
+  <path d="M28 28H380V292H116V204H204" stroke="#64DBE8" stroke-width="56" stroke-linejoin="miter" stroke-linecap="round"/>
+  <path d="M380 380H28V116H292V204" stroke="#64DBE8" stroke-width="56" stroke-linejoin="miter" stroke-linecap="round"/>
+  <rect x="440" y="376" width="32" height="32" rx="4" fill="#64DBE8"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="132" viewBox="0 0 480 132" fill="none">
+  <!-- Settl lockup: soft mark + "settl" wordmark in Sora SemiBold (Sora must be available, e.g. in Figma). -->
+  <rect width="480" height="132" fill="#04141E"/>
+  <g transform="translate(16 15) scale(0.25)">
+    <path d="M28 28H344A36 36 0 0 1 380 64V256A36 36 0 0 1 344 292H152A36 36 0 0 1 116 256V240A36 36 0 0 1 152 204H204" stroke="#64DBE8" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M380 380H64A36 36 0 0 1 28 344V152A36 36 0 0 1 64 116H256A36 36 0 0 1 292 152V204" stroke="#64DBE8" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="440" y="376" width="32" height="32" rx="10" fill="#64DBE8"/>
+  </g>
+  <text x="160" y="117" font-family="Sora, sans-serif" font-weight="600" font-size="112" letter-spacing="-4" fill="#EAFBFD">settl</text>
+</svg>

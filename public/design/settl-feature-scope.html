@@ -1,0 +1,325 @@
+<title>Settl Feature Scope</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one long decision list grouped by product area, with a sticky tally bar. Settl brand palette, dark only by choice. */
+:root {
+  color-scheme: dark;
+  --bg: #04141E; --surface: #0A2230; --raised: #0C2A36; --line: #12303A; --line-strong: #42717B;
+  --fg: #EAFBFD; --muted: #8FB3B8; --accent: #64DBE8; --on-accent: #04141E; --ai: #E879F9;
+  --mvp: #4ADE80; --later: #FBBF24; --cut: #F87171;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.hero { padding-block: 40px 20px; display: flex; flex-direction: column; gap: 12px; }
+h1 { font-family: var(--display); font-size: clamp(28px, 5vw, 40px); line-height: 1.1; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 64ch; margin: 0; }
+.how { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+.how b { color: var(--fg); }
+
+.tally { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tally .wrap { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-block: 12px; }
+.count { display: flex; align-items: baseline; gap: 6px; font-size: 14px; color: var(--muted); }
+.count b { font-family: var(--display); font-size: 20px; color: var(--fg); font-variant-numeric: tabular-nums; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; align-self: center; }
+.progress { flex: 1 1 160px; height: 8px; border-radius: 4px; background: var(--raised); display: flex; overflow: hidden; min-width: 120px; }
+.progress span { height: 100%; }
+.filters { display: flex; gap: 6px; }
+.chip { font: 600 13px var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line-strong); border-radius: 99px; padding: 6px 12px; cursor: pointer; min-height: 32px; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.chip:focus-visible, .seg button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status { font-size: 13px; color: var(--muted); width: 100%; }
+.status:empty { display: none; }
+
+main { display: flex; flex-direction: column; gap: 36px; padding-block: 28px 40px; }
+.area { display: flex; flex-direction: column; gap: 10px; }
+.area-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.area-h h2 { font-family: var(--display); font-size: 20px; margin: 0; }
+.area-h span { color: var(--muted); font-size: 13px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; align-items: start; }
+.feat[data-status="mvp"] { border-color: color-mix(in srgb, var(--mvp) 45%, var(--line)); }
+.feat[data-status="later"] { border-color: color-mix(in srgb, var(--later) 45%, var(--line)); }
+.feat[data-status="cut"] { opacity: 0.72; }
+.fname { font-weight: 700; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fdesc { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+.tag.ai { color: var(--ai); border-color: var(--ai); }
+.tag.mine { color: var(--accent); border-color: var(--accent); }
+.seg { display: flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+.seg button { font: 700 13px var(--sans); color: var(--muted); background: transparent; border: 0; padding: 0 14px; min-height: 40px; cursor: pointer; border-right: 1px solid var(--line-strong); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"][data-v="mvp"] { background: var(--mvp); color: var(--bg); }
+.seg button[aria-pressed="true"][data-v="later"] { background: var(--later); color: var(--bg); }
+.seg button[aria-pressed="true"][data-v="cut"] { background: var(--cut); color: var(--bg); }
+.reason { grid-column: 1 / -1; }
+.reason input { width: 100%; font: 400 14px var(--sans); color: var(--fg); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+.reason input::placeholder { color: var(--muted); }
+.saved { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 18px; }
+
+.add { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.add h2 { font-family: var(--display); font-size: 18px; margin: 0; }
+.add .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.add label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; flex: 1 1 220px; min-width: 0; }
+.add input, .add select { font: 400 14px var(--sans); color: var(--fg); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%; }
+.btn { font: 700 14px var(--sans); background: var(--accent); color: var(--on-accent); border: 0; border-radius: 10px; padding: 0 18px; min-height: 44px; cursor: pointer; align-self: flex-start; }
+.btn.del { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); min-height: 32px; padding: 0 10px; font-size: 12px; }
+.err { color: var(--cut); font-size: 13px; }
+footer { color: var(--muted); font-size: 13px; padding-block: 24px 48px; border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .feat { grid-template-columns: 1fr; }
+  .seg { width: 100%; }
+  .seg button { flex: 1; }
+}
+</style>
+
+<header class="wrap hero">
+  <h1>Settl feature scope</h1>
+  <p class="lede">Every feature the Settl MVP could have, grouped by product area. Mark each one MVP, Later or Cut, and write a one-line reason. Your choices save automatically, and Claude reads them to update the wireframes.</p>
+  <div class="how"><span><b>MVP</b> in the first version</span><span><b>Later</b> good, not now</span><span><b>Cut</b> not building it</span><span>Effort S / M / L = build size</span></div>
+</header>
+
+<div class="tally" aria-live="polite">
+  <div class="wrap">
+    <span class="count"><span class="dot" style="background:var(--mvp)"></span><b id="c-mvp">0</b> MVP</span>
+    <span class="count"><span class="dot" style="background:var(--later)"></span><b id="c-later">0</b> Later</span>
+    <span class="count"><span class="dot" style="background:var(--cut)"></span><b id="c-cut">0</b> Cut</span>
+    <span class="count"><b id="c-open">0</b> to decide</span>
+    <div class="progress" aria-hidden="true"><span id="p-mvp" style="background:var(--mvp);width:0"></span><span id="p-later" style="background:var(--later);width:0"></span><span id="p-cut" style="background:var(--cut);width:0"></span></div>
+    <div class="filters"><button class="chip" id="f-all" aria-pressed="true" type="button">All</button><button class="chip" id="f-open" aria-pressed="false" type="button">Still to decide</button></div>
+    <p class="status" id="status">Loading your saved choices…</p>
+  </div>
+</div>
+
+<main class="wrap" id="list"></main>
+
+<section class="wrap" style="padding-bottom:32px">
+  <form class="add" id="addForm">
+    <h2>Add a feature of your own</h2>
+    <div class="row">
+      <label for="add-name">Feature<input id="add-name" maxlength="80" placeholder="GST summary per month"></label>
+      <label for="add-area">Area<select id="add-area"></select></label>
+    </div>
+    <label for="add-desc">What it does<input id="add-desc" maxlength="200" placeholder="Totals GST collected and paid from matched invoices"></label>
+    <span class="err" id="add-err" hidden></span>
+    <button class="btn" type="submit" id="add-btn">Add feature</button>
+  </form>
+</section>
+
+<footer class="wrap">Settl is a concept project created for a product design portfolio. It is not affiliated with any existing company.</footer>
+
+<script>
+var AREAS = [
+  { id: "import", name: "Getting data in", note: "Screens 1–4, 10" },
+  { id: "match", name: "Matching", note: "Screens 5, 8" },
+  { id: "exc", name: "Exceptions", note: "Screen 9" },
+  { id: "view", name: "Overview and transactions", note: "Screens 6, 7" },
+  { id: "close", name: "Month-end close and reports", note: "Screen 11" },
+  { id: "ai", name: "Ask Settl", note: "Screens 12, 13" },
+  { id: "platform", name: "Platform and access", note: "Screen 14" }
+];
+// [id, area, name, description, effort, inWireframe, isAI]
+var FEATURES = [
+  ["business", "import", "Business details step", "Name, type, branches and how you get paid. Decides which files Settl asks for.", "S", 1],
+  ["bankfeed", "import", "Connect your bank (demo feed)", "Simulated Account Aggregator connection that syncs transactions daily. A real launch needs a licensed partner.", "M", 1],
+  ["review", "import", "Review before matching", "Check sources, sides and date coverage, and pick the month to match.", "S", 1],
+  ["upload", "import", "Upload bank statement", "Fallback when a bank can't be connected: drop a CSV, Excel or PDF statement.", "M", 1],
+  ["pdf", "import", "Read PDF statements", "Extract transactions from PDF statements (not password-protected).", "L", 1],
+  ["sample", "import", "Try with sample data", "Load a ready-made sample business so anyone can explore without real files.", "S", 1],
+  ["mapping", "import", "Column mapping with auto-detect", "Guess which column is date, amount, reference; ask only about unknown ones.", "M", 1],
+  ["remember", "import", "Remember each bank's format", "Skip column mapping on the next upload from the same bank.", "S", 1],
+  ["guides", "import", "Per-bank download guides", "Show where to download the statement in each bank's net banking.", "S", 1],
+  ["dedupe", "import", "Safe re-uploads", "Skip rows that were already imported when files overlap.", "M", 1],
+  ["records", "import", "Upload your records", "Upload invoices, bills or a sales ledger spreadsheet as the books side.", "M", 1],
+  ["gwfile", "import", "Gateway settlement reports", "Upload Razorpay or Cashfree settlement reports to check payouts.", "M", 1],
+  ["bankonly", "import", "Bank-only insights", "Useful results from a bank statement alone: totals, duplicates, failed payments.", "M", 0],
+  ["coverage", "import", "Source coverage bars", "Show which months each source covers and flag missing statements.", "S", 1],
+  ["gwapi", "import", "Connect Razorpay with API keys", "Pull settlements automatically instead of uploading reports.", "L", 0],
+  ["exact", "match", "Exact matching", "Match by reference number and amount.", "S", 1],
+  ["fuzzy", "match", "Close matching", "Match by amount, date within a few days and similar names.", "M", 1],
+  ["grouped", "match", "Grouped matching", "Match one payout to many orders, minus fees.", "L", 1],
+  ["partial", "match", "Partial match with reason", "Explain differences as fees, TDS or bank charges.", "M", 1],
+  ["confidence", "match", "Confidence score and reasons", "Show a match score with the signals behind it.", "S", 1],
+  ["bulk", "match", "Bulk-accept high confidence", "Accept every match above 90% in one click.", "S", 1],
+  ["manual", "match", "Manual matching", "Link one bank entry to one or more records by hand.", "M", 1],
+  ["rules", "match", "Turn fixes into rules", "Offer to repeat a manual fix automatically next time.", "M", 1],
+  ["dup", "exc", "Duplicate detection", "Flag the same payment recorded twice.", "S", 1],
+  ["failed", "exc", "Failed payments and reversals", "Spot money that went out and came back.", "S", 1],
+  ["refund", "exc", "Refund tracking", "Track refunds back to the original order.", "M", 1],
+  ["delayed", "exc", "Delayed settlements", "Flag payouts expected but not yet in the bank.", "M", 1],
+  ["missing", "exc", "Missing from bank or books", "List what's only on one side.", "S", 1],
+  ["recommend", "exc", "Recommended fix", "Pre-select the most likely resolution for each exception.", "M", 1],
+  ["remind", "exc", "Remind me later", "Snooze an exception and bring it back in a few days.", "S", 1],
+  ["kpis", "view", "Overview numbers", "Reconciled %, unmatched amount, pending payouts, items needing attention.", "S", 1],
+  ["chart", "view", "Money in vs out chart", "Weekly chart of money in, money out and net.", "S", 1],
+  ["attention", "view", "Needs-attention list", "Top items by money at risk on the Overview.", "S", 1],
+  ["ledger", "view", "Unified transactions ledger", "Every transaction from every source in one table.", "M", 1],
+  ["search", "view", "Smart search", "Search by name, amount or reference in one field.", "S", 1],
+  ["drawer", "view", "Transaction detail drawer", "Open a transaction beside the list, with its match and fix.", "S", 1],
+  ["notes", "view", "Notes for your accountant", "Add a note to any transaction.", "S", 1],
+  ["views", "view", "Saved views", "Save filters like \"Razorpay only\".", "S", 1],
+  ["checklist", "close", "Close checklist", "Step-by-step month-end close showing what's blocking.", "M", 1],
+  ["lock", "close", "Lock a month", "Prevent changes after closing, unlock with a note.", "S", 1],
+  ["pdfexport", "close", "PDF report", "A month-end summary report as PDF.", "M", 1],
+  ["csvexport", "close", "CSV export", "Export transactions and matches as CSV.", "S", 1],
+  ["tally", "close", "Tally export", "Export entries in Tally's import format.", "L", 1],
+  ["audit", "close", "Audit trail", "A history of every match, fix and unlock.", "M", 0],
+  ["panel", "ai", "Ask Settl side panel", "Ask questions about your payments from any screen.", "L", 1, 1],
+  ["consent", "ai", "Permission before reading data", "Ask before the AI reads transactions, with access durations.", "M", 1, 1],
+  ["cite", "ai", "Answers cite transactions", "Every number links to the transactions behind it.", "M", 1, 1],
+  ["insight", "ai", "Proactive insight", "One AI-noticed issue on the Overview, with actions.", "M", 1, 1],
+  ["explain", "ai", "Explain buttons", "Explain a match, exception or transaction in place.", "M", 1, 1],
+  ["aiactions", "ai", "Suggested actions", "AI proposes a fix; the user confirms before anything changes.", "M", 1, 1],
+  ["casummary", "ai", "Summary for your CA", "Draft a one-page month summary for the accountant.", "S", 1, 1],
+  ["browseronly", "platform", "Files stay in the browser", "Process statements locally; nothing uploaded to a server.", "M", 1],
+  ["login", "platform", "Accounts and sign-in", "Save work across devices with a login.", "L", 0],
+  ["branches", "platform", "Multiple branches", "Filter and report by branch.", "M", 1],
+  ["team", "platform", "Team members and roles", "Invite an accountant or staff with limited access.", "L", 0],
+  ["light", "platform", "Light mode", "A light theme alongside the dark default.", "S", 0],
+  ["mobile", "platform", "Mobile layout", "Use Settl comfortably on a phone.", "M", 0],
+  ["notify", "platform", "Email alerts", "Notify when a payout is late or a duplicate appears.", "M", 0],
+  ["aa", "platform", "Bank connection (Account Aggregator)", "Fetch statements directly with consent. Needs a licensed partner.", "L", 0]
+];
+
+var decisions = {};   // id -> {status, reason}
+var custom = [];      // [{id, area, name, desc}]
+var db = null, filterOpen = false;
+var statusEl = document.getElementById("status");
+var areaSel = document.getElementById("add-area");
+AREAS.forEach(function (a) { var o = document.createElement("option"); o.value = a.id; o.textContent = a.name; areaSel.appendChild(o); });
+
+function allFeatures() {
+  return FEATURES.map(function (f) { return { id: f[0], area: f[1], name: f[2], desc: f[3], effort: f[4], wf: f[5], ai: f[6], mine: false }; })
+    .concat(custom.map(function (c) { return { id: "c_" + c.id, cid: c.id, area: c.area, name: c.name, desc: c.desc, mine: true }; }));
+}
+
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function render() {
+  var list = document.getElementById("list");
+  var focusId = document.activeElement && document.activeElement.id;
+  var feats = allFeatures();
+  list.textContent = "";
+  AREAS.forEach(function (a) {
+    var items = feats.filter(function (f) { return f.area === a.id && (!filterOpen || !(decisions[f.id] && decisions[f.id].status)); });
+    if (!items.length) return;
+    var sec = el("section", "area");
+    var h = el("div", "area-h"); h.appendChild(el("h2", null, a.name)); h.appendChild(el("span", null, a.note));
+    sec.appendChild(h);
+    items.forEach(function (f) { sec.appendChild(row(f)); });
+    list.appendChild(sec);
+  });
+  if (!list.children.length) list.appendChild(el("p", "lede", "Everything is decided. Switch to All to review your choices."));
+  tally(feats);
+  if (focusId) { var f = document.getElementById(focusId); if (f) f.focus(); }
+}
+
+function row(f) {
+  var d = decisions[f.id] || {};
+  var card = el("article", "feat"); card.dataset.status = d.status || "";
+  var left = el("div");
+  var nm = el("div", "fname"); nm.appendChild(el("span", null, f.name)); left.appendChild(nm);
+  left.appendChild(el("div", "fdesc", f.desc));
+  var tags = el("div", "tags");
+  if (f.ai) tags.appendChild(el("span", "tag ai", "Ask Settl"));
+  if (f.mine) tags.appendChild(el("span", "tag mine", "Added by you"));
+  if (f.effort) tags.appendChild(el("span", "tag", "Effort " + f.effort));
+  if (!f.mine) tags.appendChild(el("span", "tag", f.wf ? "In wireframes" : "Not in wireframes yet"));
+  left.appendChild(tags);
+  card.appendChild(left);
+  var seg = el("div", "seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Decision for " + f.name);
+  [["mvp", "MVP"], ["later", "Later"], ["cut", "Cut"]].forEach(function (o) {
+    var b = el("button", null, o[1]); b.type = "button"; b.dataset.v = o[0]; b.id = "s-" + f.id + "-" + o[0];
+    b.setAttribute("aria-pressed", d.status === o[0] ? "true" : "false");
+    b.addEventListener("click", function () { save(f.id, { status: d.status === o[0] ? "" : o[0] }); });
+    seg.appendChild(b);
+  });
+  var right = el("div"); right.style.display = "flex"; right.style.flexDirection = "column"; right.style.gap = "8px"; right.style.alignItems = "flex-end";
+  right.appendChild(seg);
+  if (f.mine) { var del = el("button", "btn del", "Remove"); del.type = "button"; del.addEventListener("click", function () { removeCustom(f); }); right.appendChild(del); }
+  card.appendChild(right);
+  var rs = el("div", "reason");
+  var inp = el("input"); inp.id = "r-" + f.id; inp.maxLength = 200; inp.value = d.reason || "";
+  inp.placeholder = "Why? One line for your case study"; inp.setAttribute("aria-label", "Reason for " + f.name);
+  var saved = el("div", "saved");
+  var t = null;
+  inp.addEventListener("input", function () { clearTimeout(t); saved.textContent = ""; t = setTimeout(function () { save(f.id, { reason: inp.value.trim() }, saved); }, 900); });
+  inp.addEventListener("blur", function () { clearTimeout(t); if ((d.reason || "") !== inp.value.trim()) save(f.id, { reason: inp.value.trim() }, saved); });
+  rs.appendChild(inp); rs.appendChild(saved); card.appendChild(rs);
+  return card;
+}
+
+function tally(feats) {
+  var c = { mvp: 0, later: 0, cut: 0 }, open = 0;
+  feats.forEach(function (f) { var s = decisions[f.id] && decisions[f.id].status; if (c[s] != null) c[s]++; else open++; });
+  var total = feats.length || 1;
+  ["mvp", "later", "cut"].forEach(function (k) { document.getElementById("c-" + k).textContent = c[k]; document.getElementById("p-" + k).style.width = (c[k] / total * 100) + "%"; });
+  document.getElementById("c-open").textContent = open;
+}
+
+var chains = {};
+function save(id, patch, savedEl) {
+  var next = Object.assign({}, decisions[id] || { status: "", reason: "" }, patch);
+  decisions[id] = next;
+  if (patch.status !== undefined) render();
+  if (!db) { if (savedEl) savedEl.textContent = "Not saved: saving isn't available in this view."; return; }
+  chains[id] = (chains[id] || Promise.resolve()).then(function () {
+    return db.collection("decisions").doc(id).set({ status: next.status || "", reason: next.reason || "", updatedAt: new Date().toISOString() });
+  }).then(function () { if (savedEl) savedEl.textContent = "Saved"; })
+    .catch(function (e) { statusEl.textContent = e && e.code === "invalid_argument" ? "You can view these choices but not change them." : "Couldn't save just now. Your last change may not be stored."; });
+}
+
+function removeCustom(f) {
+  if (!db) return;
+  db.collection("custom").doc(f.cid).delete().catch(function () { statusEl.textContent = "Couldn't remove that feature."; });
+  db.collection("decisions").doc(f.id).delete().catch(function () {});
+}
+
+document.getElementById("addForm").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var name = document.getElementById("add-name").value.trim();
+  var err = document.getElementById("add-err");
+  if (!name) { err.textContent = "Enter a feature name first."; err.hidden = false; return; }
+  if (!db) { err.textContent = "Adding features isn't available in this view."; err.hidden = false; return; }
+  err.hidden = true;
+  db.collection("custom").add({ area: areaSel.value, name: name, desc: document.getElementById("add-desc").value.trim(), createdAt: new Date().toISOString() })
+    .then(function () { document.getElementById("add-name").value = ""; document.getElementById("add-desc").value = ""; })
+    .catch(function () { err.textContent = "Couldn't add the feature. Try again."; err.hidden = false; });
+});
+document.getElementById("add-name").addEventListener("input", function () { document.getElementById("add-err").hidden = true; });
+
+function setFilter(open) {
+  filterOpen = open;
+  document.getElementById("f-all").setAttribute("aria-pressed", open ? "false" : "true");
+  document.getElementById("f-open").setAttribute("aria-pressed", open ? "true" : "false");
+  render();
+}
+document.getElementById("f-all").addEventListener("click", function () { setFilter(false); });
+document.getElementById("f-open").addEventListener("click", function () { setFilter(true); });
+
+render();
+
+(async function () {
+  try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) { statusEl.textContent = "Saving isn't available in this view. Open the page on claude.ai while signed in to record choices."; return; }
+  var timer = setTimeout(function () { statusEl.textContent = "Your saved choices can't be reached yet. Changes will save once the connection returns."; }, 10000);
+  var gotD = false, gotC = false;
+  function settle(snap) { if (!snap.metadata.fromCache) { if (gotD && gotC) { clearTimeout(timer); statusEl.textContent = ""; } } }
+  db.collection("decisions").onSnapshot(function (snap) {
+    var next = {};
+    snap.docs.forEach(function (d) { var v = d.data() || {}; next[d.id] = { status: v.status || "", reason: v.reason || "" }; });
+    decisions = next; gotD = true; settle(snap); render();
+  }, function () { clearTimeout(timer); statusEl.textContent = "Saved choices couldn't be loaded. Reload the page to try again."; });
+  db.collection("custom").orderBy("createdAt").onSnapshot(function (snap) {
+    custom = snap.docs.map(function (d) { var v = d.data() || {}; return { id: d.id, area: v.area || "platform", name: v.name || "Untitled", desc: v.desc || "" }; });
+    gotC = true; settle(snap); render();
+  }, function () { gotC = true; });
+})();
+</script>

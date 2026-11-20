@@ -1,0 +1,151 @@
+/* Settl design tokens. Every colour, font and size in the app comes from here,
+   so a design change made here updates every screen.
+
+   Palette "Ember": black, greys and white with a vibrant branding orange (#E85002).
+   Branding gradient: black -> #C10801 -> #F16001 -> #D9C3AB.
+   Dark mode is orange on black; light mode is orange on white. Both carry the branding
+   gradient as a glow across the top of every page and on the hero (feature) card.
+   Status colours (green / amber / red) keep their meaning in both modes. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --frame: #000000;     /* window frame the sidebar sits on */
+  --side: #000000;
+  --bg: #0a0a0a;        /* page panel */
+  --surface: #141414;
+  --raised: #333333;    /* Dark gray */
+  --line: #262626;
+  --field: #646464;     /* Gray */
+
+  /* Text */
+  --fg: #f9f9f9;        /* White */
+  --muted: #a7a7a7;     /* Light gray */
+
+  /* Brand */
+  --brand: #e85002;     /* Branding orange: gradients, charts, highlights */
+  --primary: #e85002;   /* Buttons, links, active states */
+  --on-primary: #000000; /* black on orange passes AA (5.6:1); white does not */
+  --ai: #d9c3ab;        /* Settl AI: the gradient's sand tone, never used for actions */
+
+  /* Status */
+  --matched: #4ade80;
+  --pending: #fbbf24;
+  --flagged: #f87171;
+  --ignored: #8a8a8a;
+
+  /* Tints (colour at ~12%) */
+  --matched-tint: #4ade801f;
+  --pending-tint: #fbbf241f;
+  --flagged-tint: #f871711f;
+  --primary-tint: #e8500224;
+  --ai-tint: #d9c3ab1f;
+  --ai-line: #d9c3ab66;
+
+  /* Type */
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+
+  /* Shape and spacing (4px grid). Soft, rounded shapes: chips 8, inputs 14, cards 28;
+     buttons and controls are pills. */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 28px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  /* Branding gradient */
+  --brand-gradient: radial-gradient(240px 170px at 0% 100%, #d9c3abcc 0%, transparent 70%), linear-gradient(35deg, #f16001 0%, #c10801 45%, #000000 100%);
+  /* Page background: the branding gradient as a glow across the top, fading to the page colour. */
+  --page-bg:
+    radial-gradient(520px 360px at 4% 2%, #d9c3ab66, #d9c3ab00 70%),
+    radial-gradient(900px 520px at 32% 0%, #f16001a6, #f1600100 70%),
+    radial-gradient(1100px 600px at 92% 4%, #c10801cc, #c1080100 72%),
+    linear-gradient(180deg, #2a0603 0%, #0a0a0a 640px);
+  --hero: var(--page-bg);
+
+  /* Feature card (e.g. Reconciled): a softer branding gradient with light text in both modes. */
+  --on-deep: #f9f9f9;
+  --on-deep-muted: #f9f9f9c2;
+  --deep-feature: radial-gradient(200px 140px at 0% 100%, #d9c3ab4d 0%, transparent 70%), linear-gradient(35deg, #b34306 0%, #7d0a03 48%, #160404 100%);
+
+  /* Cards */
+  --card-grad: linear-gradient(165deg, #1a1a1a 0%, #121212 55%, #0c0c0c 100%);
+  --card-edge: #ffffff12;
+  --tile: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+  --inset: #ffffff08;
+  --glow: 0 18px 40px -18px #000000;
+  --panel-edge: #262626;
+
+  /* Charts */
+  --bar-in-top: #f16001;
+  --bar-in-bottom: #c10801;
+  --out-line: #a7a7a7;
+  --tip-bg: #1f1f1f;
+  --cover-fill: #d9d9d9; /* Sources coverage bars: whitish grey */
+  --arc-1: #ffffff;     /* Reconciled ring, light end */
+  --arc-2: #d9c3ab;     /* Reconciled ring, strong end */
+  --seg-1: #e85002;     /* Breakdown bars */
+  --seg-2: #a7a7a7;
+  --t-returned: #f87171;
+  --t-duplicate: #fb923c;
+  --t-short: #fbbf24;
+  --t-late: #a7a7a7;
+
+  /* Sidebar rail tooltips and the collapse button */
+  --tt-bg: #f9f9f9;
+  --tt-fg: #000000;
+}
+
+/* Light theme: orange on white. Buttons and links use a deeper orange (#CC4700, 4.7:1 on white)
+   so small text stays readable; the bright brand orange stays in gradients and charts. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --frame: #ededed;
+  --side: #ededed;
+  --bg: #fbfbfb;
+  --surface: #ffffff;
+  --raised: #efefef;
+  --line: #e4e4e4;
+  --field: #a7a7a7;
+  --fg: #0d0d0d;
+  --muted: #5c5c5c;
+  --primary: #cc4700;
+  --on-primary: #ffffff;
+  --ai: #8a6136;
+  --matched: #15803d;
+  --pending: #a16207;
+  --flagged: #b91c1c;
+  --ignored: #6b6b6b;
+  --matched-tint: #15803d1f;
+  --pending-tint: #a162071f;
+  --flagged-tint: #b91c1c1a;
+  --primary-tint: #e850021f;
+  --ai-tint: #8a61361a;
+  --ai-line: #8a613666;
+  --page-bg:
+    radial-gradient(560px 380px at 4% 0%, #d9c3abcc, #d9c3ab00 70%),
+    radial-gradient(960px 560px at 32% -2%, #f1600175, #f1600100 70%),
+    radial-gradient(1150px 640px at 92% 2%, #c1080159, #c1080100 72%),
+    linear-gradient(180deg, #ffe2cf 0%, #fbfbfb 720px);
+  --card-grad: linear-gradient(165deg, #ffffff 0%, #fafafa 100%);
+  --card-edge: #ffffff;
+  --tile: linear-gradient(145deg, #fff1e8, #ffe2cf);
+  --inset: #0000000a;
+  --glow: 0 18px 40px -24px #0000002e;
+  --panel-edge: #ffffff;
+  --out-line: #a7a7a7;
+  --tip-bg: #ffffff;
+  --cover-fill: #bdbdbd; /* a touch darker than white cards so the bar still shows */
+  --t-returned: #dc2626;
+  --t-duplicate: #ea580c;
+  --t-short: #d99a06;
+  --t-late: #8a8a8a;
+  --tt-bg: #0d0d0d;
+  --tt-fg: #ffffff;
+}
