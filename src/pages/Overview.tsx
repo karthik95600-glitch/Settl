@@ -66,6 +66,8 @@ const lakh = (v: number) => `₹${+(v / 100000).toFixed(1)}L`;
 // Side-by-side bars per week (money in next to money out), in the rounded gradient style of a
 // "Customers" card. Not stacked: in and out aren't parts of one total. The highlighted week gets
 // a soft column behind it and a tooltip (hover or focus a week to move it).
+const BAR_R = 8; // bar corner radius: softly rounded, not full pills
+
 function MoneyChart({ inn, out }: { inn: number[]; out: number[] }) {
   const top = Math.max(...inn, ...out, 1);
   const step = top > 600000 ? 200000 : 100000;
@@ -101,12 +103,12 @@ function MoneyChart({ inn, out }: { inn: number[]; out: number[] }) {
             <text x={l - 12} y={y(v) + 5} style={{ fill: "var(--muted)", fontWeight: 600 }} fontSize={14} fontFamily="Manrope, sans-serif" textAnchor="end">{v ? lakh(v) : "₹0"}</text>
           </g>
         ))}
-        <rect x={cx(hi) - gw / 2 + 6} y={t - 10} width={gw - 12} height={plotH + 10} rx={22} style={{ fill: "var(--inset)", transition: "x 0.2s ease" }} />
+        <rect x={cx(hi) - gw / 2 + 6} y={t - 10} width={gw - 12} height={plotH + 10} rx={16} style={{ fill: "var(--inset)", transition: "x 0.2s ease" }} />
         {BUCKETS.map((k, i) => (
           <g key={k.label}>
             {/* Fully rounded (pill) bars; capped so very short bars stay a soft rounded stub. */}
-            <rect x={cx(i) - bw - gap / 2} y={y(inn[i])} width={bw} height={floor - y(inn[i])} rx={Math.min(bw / 2, (floor - y(inn[i])) / 2)} fill="url(#mc-in)" />
-            <rect x={cx(i) + gap / 2} y={y(out[i])} width={bw} height={Math.max(0, floor - y(out[i]))} rx={Math.min(bw / 2, Math.max(0, floor - y(out[i])) / 2)} fill="url(#mc-out)" />
+            <rect x={cx(i) - bw - gap / 2} y={y(inn[i])} width={bw} height={floor - y(inn[i])} rx={Math.min(BAR_R, bw / 2, (floor - y(inn[i])) / 2)} fill="url(#mc-in)" />
+            <rect x={cx(i) + gap / 2} y={y(out[i])} width={bw} height={Math.max(0, floor - y(out[i]))} rx={Math.min(BAR_R, bw / 2, Math.max(0, floor - y(out[i])) / 2)} fill="url(#mc-out)" />
             <text x={cx(i)} y={ch - 10} style={{ fill: i === hi ? "var(--fg)" : "var(--muted)", fontWeight: i === hi ? 700 : 600 }} fontSize={14} fontFamily="Manrope, sans-serif" textAnchor="middle">{k.label}</text>
             <rect x={cx(i) - gw / 2} y={t} width={gw} height={plotH} fill="transparent"
               tabIndex={0} aria-label={`${k.label}: in ${inr(inn[i])}, out ${inr(out[i])}`}
