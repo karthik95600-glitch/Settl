@@ -44,10 +44,10 @@ export function Sources() {
               </div>
               <div className="between small"><span className="mut">{shortDate(data.period.from)}</span><span className="mut">{shortDate(data.period.to)}</span></div>
               <div className="between small">
-                <span style={{ fontWeight: 600, color: gapDays > 0 ? "var(--pending)" : "var(--muted)" }}>{gapDays > 0 ? `Ends ${shortDate(last)} · ${gapDays} day${gapDays === 1 ? "" : "s"} missing` : "Covers the whole period"}</span>
+                <span style={{ fontWeight: 600, color: gapDays > 0 ? "var(--matched)" : "var(--muted)" }}>{gapDays > 0 ? `Ends ${shortDate(last)} · ${gapDays} day${gapDays === 1 ? "" : "s"} missing` : "Covers the whole period"}</span>
                 <span className="mut">{count} {unit}</span>
               </div>
-              <button className={"btn sm " + (gapDays > 0 ? "tonal" : "sec")} type="button" style={{ alignSelf: "flex-start" }} disabled={s.how === "uploaded" && gapDays === 0}>
+              <button className={"btn sm " + (gapDays > 0 ? "src-cta" : "sec")} type="button" style={{ alignSelf: "flex-start" }} disabled={s.how === "uploaded" && gapDays === 0}>
                 {s.how === "connected" ? "Manage connection" : gapDays > 0 ? "Upload newer report" : "Up to date"}
               </button>
             </div>

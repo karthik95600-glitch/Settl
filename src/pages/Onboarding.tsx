@@ -10,6 +10,7 @@ import type { BankTxn, Payout, RecordEntry, Source } from "../data/types";
 import { EMPTY_DECISIONS } from "../data/types";
 import { reconcile } from "../engine/reconcile";
 import { inr, shortDate } from "../lib/format";
+import { useCountUp } from "../lib/useCountUp";
 import { BANK_FIELD_LABEL, bankMappingComplete, buildBank, buildPayouts, buildRecords, classify, detectBankMapping, readFile } from "../lib/parse";
 import type { BankField, BankMapping, Sheet } from "../lib/parse";
 import { downloadText, sampleBankCsv, sampleRazorpayCsv, sampleRecordsCsv } from "../lib/samplefiles";
@@ -52,6 +53,25 @@ function Stepper({ current }: { current: number }) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+/** A number that counts up from 0 when it first appears. */
+function Counted({ value, delay = 0 }: { value: number; delay?: number }) {
+  return <>{Math.round(useCountUp(value, 900, delay))}</>;
+}
+
+/** The score ring: sweeps round in step with its counting percentage. */
+function ScoreRing({ pct }: { pct: number }) {
+  const v = useCountUp(pct, 1100, 400);
+  return (
+    <div className="score-ring" style={{ position: "relative", width: 200, height: 200, flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <svg width={200} height={200} viewBox="0 0 200 200" aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
+        <circle cx={100} cy={100} r={84} fill="none" style={{ stroke: "var(--raised)" }} strokeWidth={18} />
+        {v > 0.5 && <circle cx={100} cy={100} r={84} fill="none" style={{ stroke: "var(--primary)" }} strokeWidth={18} strokeLinecap="round" strokeDasharray={`${(v / 100) * 527.8} 527.8`} transform="rotate(-90 100 100)" />}
+      </svg>
+      <div className="stack" style={{ alignItems: "center" }} role="img" aria-label={`${pct}% reconciled`}><span className="big num" style={{ fontSize: 48 }}>{Math.round(v)}%</span><span className="mut small">reconciled</span></div>
     </div>
   );
 }
@@ -376,25 +396,19 @@ export function Onboarding() {
       )}
 
       {step === "score" && preview && dataset && (
-        <div className="ob-body" style={{ flexDirection: "column", alignItems: "center", gap: 32, padding: "48px 160px" }}>
+        <div className="ob-body score-enter" style={{ flexDirection: "column", alignItems: "center", gap: 32, padding: "48px 160px" }}>
           <div className="row" style={{ gap: 48, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
-            <div style={{ position: "relative", width: 200, height: 200, flex: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <svg width={200} height={200} viewBox="0 0 200 200" aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
-                <circle cx={100} cy={100} r={84} fill="none" style={{ stroke: "var(--raised)" }} strokeWidth={18} />
-                <circle cx={100} cy={100} r={84} fill="none" style={{ stroke: "var(--primary)" }} strokeWidth={18} strokeLinecap="round" strokeDasharray={`${(preview.stats.reconciledPct / 100) * 527.8} 527.8`} transform="rotate(-90 100 100)" />
-              </svg>
-              <div className="stack" style={{ alignItems: "center" }}><span className="big" style={{ fontSize: 48 }}>{preview.stats.reconciledPct}%</span><span className="mut small">reconciled</span></div>
-            </div>
-            <div className="stack" style={{ gap: 10, maxWidth: 560 }}>
-              <h1 className="title" style={{ fontSize: 38 }}>{preview.matches.length} of {preview.stats.totalBank} transactions matched automatically</h1>
+            <ScoreRing pct={preview.stats.reconciledPct} />
+            <div className="stack score-text" style={{ gap: 10, maxWidth: 560 }}>
+              <h1 className="title" style={{ fontSize: 38 }}><Counted value={preview.matches.length} delay={350} /> of {preview.stats.totalBank} transactions matched automatically</h1>
               <span className="mut" style={{ fontSize: 16 }}>{records.length || payouts.length ? `${preview.suggestions.length + preview.exceptions.length + preview.onlyInBank.length} need a look, and most take one click.` : "Add your records to start matching. For now you can explore your bank activity."}</span>
             </div>
           </div>
           <div className="row" style={{ width: "100%", flexWrap: "wrap" }}>
-            <div className="statcard"><div className="flexr"><span className="dot" style={{ background: "var(--matched)" }} /><span className="label">Matched</span></div><span className="big">{preview.matches.length}</span><span className="mut small">Bank and records agree</span></div>
-            <div className="statcard"><div className="flexr"><span className="dot" style={{ background: "var(--primary)" }} /><span className="label">Suggested</span></div><span className="big">{preview.suggestions.length}</span><span className="mut small">Likely matches to confirm</span></div>
-            <div className="statcard"><div className="flexr"><span className="dot" style={{ background: "var(--flagged)" }} /><span className="label">Needs attention</span></div><span className="big">{preview.exceptions.length}</span><span className="mut small">{preview.exceptions.length ? inr(preview.exceptions.reduce((t, x) => t + x.amount, 0)) + " at stake" : "Nothing flagged"}</span></div>
-            <div className="statcard"><div className="flexr"><span className="dot" style={{ background: "var(--ignored)" }} /><span className="label">Unmatched</span></div><span className="big">{preview.onlyInBank.length}</span><span className="mut small">Nothing to match yet</span></div>
+            <div className="statcard"><div className="flexr"><span className="dot" style={{ background: "var(--matched)" }} /><span className="label">Matched</span></div><span className="big num"><Counted value={preview.matches.length} delay={450} /></span><span className="mut small">Bank and records agree</span></div>
+            <div className="statcard"><div className="flexr"><span className="dot" style={{ background: "var(--primary)" }} /><span className="label">Suggested</span></div><span className="big num"><Counted value={preview.suggestions.length} delay={500} /></span><span className="mut small">Likely matches to confirm</span></div>
+            <div className="statcard"><div className="flexr"><span className="dot" style={{ background: "var(--flagged)" }} /><span className="label">Needs attention</span></div><span className="big num"><Counted value={preview.exceptions.length} delay={550} /></span><span className="mut small">{preview.exceptions.length ? inr(preview.exceptions.reduce((t, x) => t + x.amount, 0)) + " at stake" : "Nothing flagged"}</span></div>
+            <div className="statcard"><div className="flexr"><span className="dot" style={{ background: "var(--ignored)" }} /><span className="label">Unmatched</span></div><span className="big num"><Counted value={preview.onlyInBank.length} delay={600} /></span><span className="mut small">Nothing to match yet</span></div>
           </div>
           <div className="flexr" style={{ justifyContent: "center" }}>
             {preview.suggestions.length > 0 && <button className="btn pri lg" type="button" onClick={() => finish("/reconcile")}>Review {preview.suggestions.length} suggestions</button>}

@@ -6,6 +6,7 @@ import { useStore } from "../state/store";
 import { useAsk } from "../components/Ask";
 import { AccountStack } from "../components/AccountStack";
 import { inr, shortDate } from "../lib/format";
+import { useCountUp } from "../lib/useCountUp";
 import type { BankTxn } from "../data/types";
 import type { ExceptionType } from "../engine/reconcile";
 
@@ -107,8 +108,8 @@ function MoneyChart({ inn, out }: { inn: number[]; out: number[] }) {
         {BUCKETS.map((k, i) => (
           <g key={k.label}>
             {/* Fully rounded (pill) bars; capped so very short bars stay a soft rounded stub. */}
-            <rect x={cx(i) - bw - gap / 2} y={y(inn[i])} width={bw} height={floor - y(inn[i])} rx={Math.min(BAR_R, bw / 2, (floor - y(inn[i])) / 2)} fill="url(#mc-in)" />
-            <rect x={cx(i) + gap / 2} y={y(out[i])} width={bw} height={Math.max(0, floor - y(out[i]))} rx={Math.min(BAR_R, bw / 2, Math.max(0, floor - y(out[i])) / 2)} fill="url(#mc-out)" />
+            <rect className="mc-bar" style={{ animationDelay: `${0.8 + i * 0.08}s` }} x={cx(i) - bw - gap / 2} y={y(inn[i])} width={bw} height={floor - y(inn[i])} rx={Math.min(BAR_R, bw / 2, (floor - y(inn[i])) / 2)} fill="url(#mc-in)" />
+            <rect className="mc-bar" style={{ animationDelay: `${0.86 + i * 0.08}s` }} x={cx(i) + gap / 2} y={y(out[i])} width={bw} height={Math.max(0, floor - y(out[i]))} rx={Math.min(BAR_R, bw / 2, Math.max(0, floor - y(out[i])) / 2)} fill="url(#mc-out)" />
             <text x={cx(i)} y={ch - 10} style={{ fill: i === hi ? "var(--fg)" : "var(--muted)", fontWeight: i === hi ? 700 : 600 }} fontSize={14} fontFamily="Manrope, sans-serif" textAnchor="middle">{k.label}</text>
             <rect x={cx(i) - gw / 2} y={t} width={gw} height={plotH} fill="transparent"
               tabIndex={0} aria-label={`${k.label}: in ${inr(inn[i])}, out ${inr(out[i])}`}
@@ -144,6 +145,16 @@ export function Overview() {
   const net = flow.inTotal - flow.outTotal;
   const unmatchedPct =s.totalBank ? Math.round((s.unmatchedCount / s.totalBank) * 100) : 0;
 
+  // Entrance: numbers count up after the text has arrived; the ring sweeps with its percentage.
+  const pctAnim = useCountUp(s.reconciledPct, 1000, 350);
+  const matchedAnim = Math.round(useCountUp(s.matchedBank, 900, 350));
+  const reviewAnim = Math.round(useCountUp(result.suggestions.length, 900, 400));
+  const fixedAnim = Math.round(useCountUp(result.resolved.length, 900, 400));
+  const unmatchedAnim = Math.round(useCountUp(s.unmatchedAmount, 900, 400));
+  const pendingAnim = Math.round(useCountUp(result.pendingPayouts.length, 700, 450));
+  const attentionAnim = Math.round(useCountUp(s.attention, 700, 500));
+  const netAnim = Math.round(useCountUp(net, 1000, 700));
+
   // Personal greeting: the user's first name (from onboarding or Settings) and the time of day.
   // "there" is the placeholder saved when the name was skipped, so treat it as no name.
   const owner = data.business.owner.trim();
@@ -178,7 +189,7 @@ export function Overview() {
   return (
     <>
       <TopBar title="Overview"><span className="ctl">{data.period.label}</span></TopBar>
-      <main className="c">
+      <main className="c ov-enter">
         <section className="ov-head" aria-label="Summary">
           <div style={{ minWidth: 0 }}>
             <div className="who">
@@ -222,23 +233,23 @@ export function Overview() {
                     </linearGradient>
                   </defs>
                   <circle cx={56} cy={56} r={48} fill="none" stroke="#ffffff1f" strokeWidth={13} />
-                  {s.reconciledPct > 0 && (
-                    <circle cx={56} cy={56} r={48} fill="none" stroke="url(#rec-arc)" strokeWidth={13} strokeLinecap="round" strokeDasharray={`${(s.reconciledPct / 100) * 301.6} 301.6`} transform="rotate(-90 56 56)" />
+                  {pctAnim > 0.5 && (
+                    <circle cx={56} cy={56} r={48} fill="none" stroke="url(#rec-arc)" strokeWidth={13} strokeLinecap="round" strokeDasharray={`${(pctAnim / 100) * 301.6} 301.6`} transform="rotate(-90 56 56)" />
                   )}
                   <circle className="rec-disc" cx={56} cy={56} r={35} />
                 </svg>
-                <div className="rec-mid"><span className="rec-pct">{s.reconciledPct}%</span><span className="rec-sub">reconciled</span></div>
+                <div className="rec-mid"><span className="rec-pct num">{Math.round(pctAnim)}%</span><span className="rec-sub">reconciled</span></div>
               </div>
               <div className="rec-stats">
-                <div><b>{s.matchedBank} of {s.totalBank}</b><span>Lines matched</span></div>
-                <div><b>{result.suggestions.length}</b><span>To review</span></div>
-                <div><b>{result.resolved.length}</b><span>Fixed by you</span></div>
+                <div><b className="num">{matchedAnim} of {s.totalBank}</b><span>Lines matched</span></div>
+                <div><b className="num">{reviewAnim}</b><span>To review</span></div>
+                <div><b className="num">{fixedAnim}</b><span>Fixed by you</span></div>
               </div>
             </div>
           </div>
           <div className="gcard">
             <div className="kpi-h"><span className="itile"><Icon name="half" size={20} /></span><span className="label">Unmatched amount</span></div>
-            <span className="big">{inr(s.unmatchedAmount)}</span>
+            <span className="big num">{inr(unmatchedAnim)}</span>
             {/* Progress bar in the style of an "Abandoned checkouts" card: label + "x of y · %" over a thin track. */}
             <div className="meter-row">
               <div className="between small"><span className="mut">No record yet</span><span className="num"><b>{s.unmatchedCount}</b> of {s.totalBank} · {unmatchedPct}%</span></div>
@@ -247,13 +258,13 @@ export function Overview() {
           </div>
           <div className="gcard">
             <div className="kpi-h"><span className="itile" style={{ color: "var(--pending)" }}><Icon name="clock" size={20} /></span><span className="label">Pending payouts</span></div>
-            <span className="big">{result.pendingPayouts.length}<small className="unit">{result.pendingPayouts.length === 1 ? "payout" : "payouts"}</small></span>
+            <span className="big num">{pendingAnim}<small className="unit">{result.pendingPayouts.length === 1 ? "payout" : "payouts"}</small></span>
             {result.pendingPayouts.length > 0 && <span className="mut small">{inr(s.pendingAmount)} due by {shortDate(latestDue!)}</span>}
             <SegBreakdown total={payoutTotal} empty="All payouts have reached your bank" segs={payoutSegs} />
           </div>
           <div className="gcard">
             <div className="kpi-h"><span className="itile" style={{ color: "var(--flagged)" }}><Icon name="alert" size={20} /></span><span className="label">Needs attention</span></div>
-            <span className="big">{s.attention}<small className="unit">{s.attention === 1 ? "item" : "items"}</small></span>
+            <span className="big num">{attentionAnim}<small className="unit">{s.attention === 1 ? "item" : "items"}</small></span>
             <SegBreakdown total={s.attention} empty="Nothing open" segs={attentionSegs} />
           </div>
         </div>
@@ -282,7 +293,7 @@ export function Overview() {
               <span className="ctl" style={{ height: 34, borderRadius: 99 }}>{data.period.label}</span>
             </div>
             <div className="lc-head">
-              <span className="big">{inr(net)}<small className="unit">net</small></span>
+              <span className="big num">{inr(netAnim)}<small className="unit">net</small></span>
               <span className={"delta " + (net >= 0 ? "up" : "down")}>{net >= 0 ? "↑" : "↓"} {flow.inTotal ? Math.round((Math.abs(net) / flow.inTotal) * 100) : 0}% of money in {net >= 0 ? "kept" : "overspent"}</span>
             </div>
             <div style={{ flex: 1, display: "flex", alignItems: "flex-end" }}><MoneyChart inn={flow.inn} out={flow.out} /></div>

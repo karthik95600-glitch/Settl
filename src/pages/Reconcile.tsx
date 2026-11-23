@@ -171,7 +171,7 @@ export function Reconcile() {
                   <button className="btn ai" type="button" onClick={() => setShowWhy((v) => !v)} aria-expanded={showWhy}><Icon name="spark" size={16} />{showWhy ? "Hide explanation" : "Explain this match"}</button>
                   <div className="flexr">
                     <button className="btn sec" type="button" onClick={() => doReject(sel)}>Not a match</button>
-                    <button className="btn pri" type="button" onClick={() => doAccept(sel)}>{sel.kind === "gateway" ? "Accept and book fees" : "Accept match"}</button>
+                    <button className="btn pri-deep" type="button" onClick={() => doAccept(sel)}>{sel.kind === "gateway" ? "Accept and book fees" : "Accept match"}</button>
                   </div>
                 </div>
                 <div className="kbd"><span><b>A</b>Accept</span><span><b>N</b>Not a match</span><span><b>J</b><b>K</b>Next / previous</span></div>

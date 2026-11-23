@@ -158,6 +158,19 @@ main.c { flex: 1; padding: 24px 32px 28px; display: flex; flex-direction: column
 /* Tonal button: a quieter orange for actions repeated across many cards (Sources), so a row
    of them doesn't shout. Soft orange fill, orange text (--tonal-fg). */
 .btn.tonal { background: var(--primary-tint); color: var(--tonal-fg); border-color: transparent; }
+/* Dark mode CTAs: dark orange text on white (7.2:1, AAA) instead of black on orange. */
+:root:not([data-theme="light"]) .btn.pri { background: #ffffff; color: #9c3500; }
+:root:not([data-theme="light"]) .btn.pri:hover { background: #fff1e8; filter: none; }
+
+/* Reconcile "Accept" action: dark orange text on white (7.2:1, AAA) in both themes. */
+.btn.pri-deep { background: #ffffff; color: #9c3500; }
+.btn.pri-deep:hover { background: #fff1e8; }
+:root[data-theme="light"] .btn.pri-deep { border-color: #e8500266; }
+
+/* Sources page action ("Upload newer report"): white button, dark orange text (7.2:1 on white, AAA). */
+.btn.src-cta { background: #ffffff; color: #9c3500; border-color: transparent; }
+.btn.src-cta:hover { background: #fff1e8; }
+:root[data-theme="light"] .btn.src-cta { border-color: #e8500266; }
 .btn.tonal:hover { background: color-mix(in srgb, var(--primary) 24%, transparent); }
 .btn.sm { height: 34px; font-size: 13px; padding: 0 12px; }
 .ctl { height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--field); border-radius: var(--r-md); font-size: 14px; color: var(--fg); background: transparent; white-space: nowrap; font-weight: 500; }
@@ -246,6 +259,9 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
 .t tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 /* Detail panel (Transactions): a floating rounded card on the right, like the other cards. */
 .drawer { width: 400px; flex: none; margin: 24px 24px 24px 0; border: 1px solid var(--line); border-radius: 28px; background: var(--card-grad); box-shadow: inset 0 1px 0 var(--card-edge), var(--glow); display: flex; flex-direction: column; position: sticky; top: 24px; align-self: flex-start; max-height: calc(100% - 48px); overflow-y: auto; scrollbar-width: thin; }
+/* Transactions: list and slip side by side under the full-width filters. */
+.tx-split { display: flex; gap: 16px; align-items: flex-start; min-width: 0; }
+.tx-split .drawer { margin: 0; top: 24px; max-height: calc(100vh - 140px); }
 .drawer-h { min-height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid var(--line); }
 .drawer-b { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
 
@@ -502,6 +518,47 @@ button.cite:hover { text-decoration: underline; }
 .legend { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); padding: 6px 12px; border-radius: 99px; background: var(--inset); border: 1px solid var(--line); }
 .att { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 20px; background: var(--inset); border: 1px solid var(--line); }
 .att b { font-size: 14px; display: block; }
+
+/* ---------- Overview entrance ----------
+   Order: words first (greeting, card titles), then numbers count up, then the charts draw.
+   Everything rests fully visible; motion only plays when the user hasn't asked to reduce it. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ov-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes ov-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ov-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes ov-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  /* 1. Text */
+  .ov-enter .ov-head > * { animation: ov-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .ov-enter .ov-head > :nth-child(2) { animation-delay: 0.08s; }
+  .ov-enter .kpis > .gcard, .ov-enter .ov-ai, .ov-enter .ov-grid > * { animation: ov-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .ov-enter .kpis > .gcard:nth-child(1) { animation-delay: 0.10s; }
+  .ov-enter .kpis > .gcard:nth-child(2) { animation-delay: 0.16s; }
+  .ov-enter .kpis > .gcard:nth-child(3) { animation-delay: 0.22s; }
+  .ov-enter .kpis > .gcard:nth-child(4) { animation-delay: 0.28s; }
+  .ov-enter .ov-ai { animation-delay: 0.34s; }
+  .ov-enter .ov-grid > :nth-child(1) { animation-delay: 0.40s; }
+  .ov-enter .ov-grid > :nth-child(2) { animation-delay: 0.46s; }
+  .ov-enter .ov-grid > :nth-child(3) { animation-delay: 0.52s; }
+
+  /* 2. Numbers: counted up in JS (useCountUp) between ~0.3s and ~1.3s. */
+
+  /* 3. Charts: bars grow after the numbers start. The ring sweeps with its counting number. */
+  .ov-enter .segbar, .ov-enter .meter span { transform-origin: left center; animation: ov-grow-x 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s both; }
+  .ov-enter .mc-bar { transform-box: fill-box; transform-origin: center bottom; animation: ov-grow-y 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .ov-enter .lc-tip { animation: ov-fade 0.4s ease 1.5s both; }
+
+  /* Onboarding score screen: same order. Headline first, then the stat cards, then the buttons;
+     the numbers count up and the ring sweeps in JS. */
+  .score-enter .score-text { animation: ov-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .score-enter .score-ring { animation: ov-fade 0.4s ease 0.15s both; }
+  .score-enter .statcard { animation: ov-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .score-enter .statcard:nth-child(1) { animation-delay: 0.20s; }
+  .score-enter .statcard:nth-child(2) { animation-delay: 0.26s; }
+  .score-enter .statcard:nth-child(3) { animation-delay: 0.32s; }
+  .score-enter .statcard:nth-child(4) { animation-delay: 0.38s; }
+  .score-enter > :last-child { animation: ov-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.3s both; }
+}
 
 @media print {
   :root { color-scheme: light; }

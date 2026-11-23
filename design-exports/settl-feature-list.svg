@@ -1,0 +1,522 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="4500" viewBox="0 0 1440 4500">
+<rect width="1440" height="4500" fill="#FFFFFF"/>
+<text x="64" y="104" font-family="Sora, sans-serif" font-size="40" font-weight="700" fill="#111111">Settl feature scope</text>
+<text x="64" y="152" font-family="Manrope, sans-serif" font-size="16" font-weight="400" fill="#6B6B6B">Every feature considered for the MVP, with the decision and the reason behind it.</text>
+<rect x="64" y="180" width="128" height="64" rx="14" fill="#15803D" fill-opacity="0.08"/>
+<text x="80" y="210" font-family="Sora, sans-serif" font-size="24" font-weight="700" fill="#15803D">50</text>
+<text x="80" y="230" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#15803D">MVP</text>
+<rect x="204" y="180" width="128" height="64" rx="14" fill="#A16207" fill-opacity="0.08"/>
+<text x="220" y="210" font-family="Sora, sans-serif" font-size="24" font-weight="700" fill="#A16207">6</text>
+<text x="220" y="230" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#A16207">Later</text>
+<rect x="344" y="180" width="128" height="64" rx="14" fill="#B91C1C" fill-opacity="0.08"/>
+<text x="360" y="210" font-family="Sora, sans-serif" font-size="24" font-weight="700" fill="#B91C1C">3</text>
+<text x="360" y="230" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#B91C1C">Cut</text>
+<rect x="484" y="180" width="128" height="64" rx="14" fill="#111111" fill-opacity="0.08"/>
+<text x="500" y="210" font-family="Sora, sans-serif" font-size="24" font-weight="700" fill="#111111">59</text>
+<text x="500" y="230" font-family="Manrope, sans-serif" font-size="13" font-weight="700" fill="#111111">Total</text>
+<text x="64" y="306" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#111111">Getting data in</text>
+<text x="271.5" y="306" font-family="Manrope, sans-serif" font-size="13" font-weight="400" fill="#6B6B6B">Screens 1–4, 10</text>
+<text x="64" y="338" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">FEATURE</text>
+<text x="364" y="338" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHAT IT DOES</text>
+<text x="824" y="338" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">EFFORT</text>
+<text x="904" y="338" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">DECISION</text>
+<text x="1034" y="338" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHY</text>
+<rect x="64" y="348" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="378" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Business details step</text>
+<text x="364" y="378" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Name, type, branches and how you get paid. Decides which</text>
+<text x="364" y="398" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">files Settl asks for.</text>
+<text x="824" y="378" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="362" width="64" height="24" rx="12" fill="#A16207" fill-opacity="0.12"/>
+<text x="916" y="379" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#A16207">Later</text>
+<text x="1034" y="378" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="416" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="446" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Connect your bank (demo feed)</text>
+<text x="364" y="446" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Simulated Account Aggregator connection that syncs</text>
+<text x="364" y="466" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">transactions daily. A real launch needs a licensed</text>
+<text x="364" y="486" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">partner.</text>
+<text x="824" y="446" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="430" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="447" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="446" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="504" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="534" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Review before matching</text>
+<text x="364" y="534" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Check sources, sides and date coverage, and pick the month</text>
+<text x="364" y="554" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">to match.</text>
+<text x="824" y="534" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="518" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="535" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="534" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="572" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="602" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Upload bank statement</text>
+<text x="364" y="602" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Fallback when a bank can't be connected: drop a CSV, Excel</text>
+<text x="364" y="622" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">or PDF statement.</text>
+<text x="824" y="602" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="586" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="603" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="602" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">It's the first step of the progress bar, so</text>
+<text x="1034" y="622" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">the user can add their bank statement straight</text>
+<text x="1034" y="642" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">away</text>
+<rect x="64" y="660" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="690" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Read PDF statements</text>
+<text x="364" y="690" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Extract transactions from PDF statements (not</text>
+<text x="364" y="710" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">password-protected).</text>
+<text x="824" y="690" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">L</text>
+<rect x="904" y="674" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="691" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="690" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Necessary</text>
+<rect x="64" y="728" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="758" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Try with sample data</text>
+<text x="364" y="758" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Load a ready-made sample business so anyone can explore</text>
+<text x="364" y="778" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">without real files.</text>
+<text x="824" y="758" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="742" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="759" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="758" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="796" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="826" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Column mapping with auto-detect</text>
+<text x="364" y="826" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Guess which column is date, amount, reference; ask only</text>
+<text x="364" y="846" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">about unknown ones.</text>
+<text x="824" y="826" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="810" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="827" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="826" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Fallback only: built-in formats cover big</text>
+<text x="1034" y="846" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">banks; unknown banks map once and Settl</text>
+<text x="1034" y="866" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">remembers it</text>
+<rect x="64" y="884" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="914" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Remember each bank's format</text>
+<text x="364" y="914" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Skip column mapping on the next upload from the same bank.</text>
+<text x="824" y="914" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="898" width="46" height="24" rx="12" fill="#B91C1C" fill-opacity="0.12"/>
+<text x="916" y="915" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#B91C1C">Cut</text>
+<text x="1034" y="914" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Merged into the fallback column mapping, so no</text>
+<text x="1034" y="934" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">separate feature</text>
+<rect x="64" y="952" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="982" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Per-bank download guides</text>
+<text x="364" y="982" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Show where to download the statement in each bank's net</text>
+<text x="364" y="1002" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">banking.</text>
+<text x="824" y="982" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="966" width="46" height="24" rx="12" fill="#B91C1C" fill-opacity="0.12"/>
+<text x="916" y="983" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#B91C1C">Cut</text>
+<text x="1034" y="982" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Owners already know their net banking; one</text>
+<text x="1034" y="1002" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">help line under the upload box is enough</text>
+<rect x="64" y="1020" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1050" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Safe re-uploads</text>
+<text x="364" y="1050" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Skip rows that were already imported when files overlap.</text>
+<text x="824" y="1050" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="1034" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1051" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1050" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Necessary to avoid confusion</text>
+<rect x="64" y="1068" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1098" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Upload your records</text>
+<text x="364" y="1098" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Upload invoices, bills or a sales ledger spreadsheet as</text>
+<text x="364" y="1118" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">the books side.</text>
+<text x="824" y="1098" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="1082" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1099" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1098" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Will help match the records and resolve issues</text>
+<rect x="64" y="1136" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1166" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Gateway settlement reports</text>
+<text x="364" y="1166" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Upload Razorpay or Cashfree settlement reports to check</text>
+<text x="364" y="1186" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">payouts.</text>
+<text x="824" y="1166" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="1150" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1167" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1166" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Important to check payments</text>
+<rect x="64" y="1204" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1234" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Bank-only insights</text>
+<text x="364" y="1234" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Useful results from a bank statement alone: totals,</text>
+<text x="364" y="1254" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">duplicates, failed payments.</text>
+<text x="824" y="1234" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="1218" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1235" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1234" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1272" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1302" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Source coverage bars</text>
+<text x="364" y="1302" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Show which months each source covers and flag missing</text>
+<text x="364" y="1322" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">statements.</text>
+<text x="824" y="1302" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="1286" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1303" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1302" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1340" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1370" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Connect Razorpay with API keys</text>
+<text x="364" y="1370" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Pull settlements automatically instead of uploading</text>
+<text x="364" y="1390" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">reports.</text>
+<text x="824" y="1370" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">L</text>
+<rect x="904" y="1354" width="46" height="24" rx="12" fill="#B91C1C" fill-opacity="0.12"/>
+<text x="916" y="1371" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#B91C1C">Cut</text>
+<text x="1034" y="1370" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Too much for an MVP; changes the privacy</text>
+<text x="1034" y="1390" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">policy</text>
+<rect x="64" y="1408" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1478" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#111111">Matching</text>
+<text x="184" y="1478" font-family="Manrope, sans-serif" font-size="13" font-weight="400" fill="#6B6B6B">Screens 5, 8</text>
+<text x="64" y="1510" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">FEATURE</text>
+<text x="364" y="1510" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHAT IT DOES</text>
+<text x="824" y="1510" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">EFFORT</text>
+<text x="904" y="1510" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">DECISION</text>
+<text x="1034" y="1510" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHY</text>
+<rect x="64" y="1520" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1550" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Exact matching</text>
+<text x="364" y="1550" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Match by reference number and amount.</text>
+<text x="824" y="1550" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="1534" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1551" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1550" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1568" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1598" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Close matching</text>
+<text x="364" y="1598" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Match by amount, date within a few days and similar names.</text>
+<text x="824" y="1598" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="1582" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1599" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1598" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1616" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1646" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Grouped matching</text>
+<text x="364" y="1646" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Match one payout to many orders, minus fees.</text>
+<text x="824" y="1646" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">L</text>
+<rect x="904" y="1630" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1647" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1646" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1664" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1694" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Partial match with reason</text>
+<text x="364" y="1694" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Explain differences as fees, TDS or bank charges.</text>
+<text x="824" y="1694" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="1678" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1695" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1694" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1712" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1742" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Confidence score and reasons</text>
+<text x="364" y="1742" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Show a match score with the signals behind it.</text>
+<text x="824" y="1742" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="1726" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1743" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1742" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Users see why a match was suggested, so they</text>
+<text x="1034" y="1762" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">trust strong ones quickly and check only the</text>
+<text x="1034" y="1782" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">doubtful ones</text>
+<rect x="64" y="1800" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1830" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Bulk-accept high confidence</text>
+<text x="364" y="1830" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Accept every match above 90% in one click.</text>
+<text x="824" y="1830" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="1814" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1831" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1830" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1848" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1878" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Manual matching</text>
+<text x="364" y="1878" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Link one bank entry to one or more records by hand.</text>
+<text x="824" y="1878" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="1862" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1879" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1878" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1896" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="1926" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Turn fixes into rules</text>
+<text x="364" y="1926" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Offer to repeat a manual fix automatically next time.</text>
+<text x="824" y="1926" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="1910" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="1927" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="1926" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="1944" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2014" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#111111">Exceptions</text>
+<text x="209" y="2014" font-family="Manrope, sans-serif" font-size="13" font-weight="400" fill="#6B6B6B">Screen 9</text>
+<text x="64" y="2046" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">FEATURE</text>
+<text x="364" y="2046" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHAT IT DOES</text>
+<text x="824" y="2046" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">EFFORT</text>
+<text x="904" y="2046" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">DECISION</text>
+<text x="1034" y="2046" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHY</text>
+<rect x="64" y="2056" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2086" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Duplicate detection</text>
+<text x="364" y="2086" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Flag the same payment recorded twice.</text>
+<text x="824" y="2086" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2070" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2087" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2086" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2104" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2134" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Failed payments and reversals</text>
+<text x="364" y="2134" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Spot money that went out and came back.</text>
+<text x="824" y="2134" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2118" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2135" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2134" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2152" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2182" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Refund tracking</text>
+<text x="364" y="2182" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Track refunds back to the original order.</text>
+<text x="824" y="2182" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="2166" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2183" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2182" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2200" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2230" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Delayed settlements</text>
+<text x="364" y="2230" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Flag payouts expected but not yet in the bank.</text>
+<text x="824" y="2230" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="2214" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2231" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2230" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2248" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2278" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Missing from bank or books</text>
+<text x="364" y="2278" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">List what's only on one side.</text>
+<text x="824" y="2278" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2262" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2279" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2278" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2296" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2326" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Recommended fix</text>
+<text x="364" y="2326" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Pre-select the most likely resolution for each exception.</text>
+<text x="824" y="2326" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="2310" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2327" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2326" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2344" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2374" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Remind me later</text>
+<text x="364" y="2374" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Snooze an exception and bring it back in a few days.</text>
+<text x="824" y="2374" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2358" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2375" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2374" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2392" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2462" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#111111">Overview and transactions</text>
+<text x="396.5" y="2462" font-family="Manrope, sans-serif" font-size="13" font-weight="400" fill="#6B6B6B">Screens 6, 7</text>
+<text x="64" y="2494" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">FEATURE</text>
+<text x="364" y="2494" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHAT IT DOES</text>
+<text x="824" y="2494" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">EFFORT</text>
+<text x="904" y="2494" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">DECISION</text>
+<text x="1034" y="2494" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHY</text>
+<rect x="64" y="2504" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2534" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Overview numbers</text>
+<text x="364" y="2534" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Reconciled %, unmatched amount, pending payouts, items</text>
+<text x="364" y="2554" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">needing attention.</text>
+<text x="824" y="2534" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2518" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2535" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2534" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Answers &quot;are my books OK?&quot; in one glance and</text>
+<text x="1034" y="2554" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">shows where to act first</text>
+<rect x="64" y="2572" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2602" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Money in vs out chart</text>
+<text x="364" y="2602" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Weekly chart of money in, money out and net.</text>
+<text x="824" y="2602" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2586" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2603" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2602" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2620" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2650" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Needs-attention list</text>
+<text x="364" y="2650" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Top items by money at risk on the Overview.</text>
+<text x="824" y="2650" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2634" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2651" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2650" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2668" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2698" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Unified transactions ledger</text>
+<text x="364" y="2698" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Every transaction from every source in one table.</text>
+<text x="824" y="2698" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="2682" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2699" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2698" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2716" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2746" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Smart search</text>
+<text x="364" y="2746" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Search by name, amount or reference in one field.</text>
+<text x="824" y="2746" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2730" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2747" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2746" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2764" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2794" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Transaction detail drawer</text>
+<text x="364" y="2794" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Open a transaction beside the list, with its match and</text>
+<text x="364" y="2814" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">fix.</text>
+<text x="824" y="2794" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2778" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2795" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2794" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2832" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2862" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Notes for your accountant</text>
+<text x="364" y="2862" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Add a note to any transaction.</text>
+<text x="824" y="2862" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2846" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2863" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2862" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2880" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2910" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Saved views</text>
+<text x="364" y="2910" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Save filters like &quot;Razorpay only&quot;.</text>
+<text x="824" y="2910" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="2894" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="2911" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="2910" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="2928" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="2998" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#111111">Month-end close and reports</text>
+<text x="421.5" y="2998" font-family="Manrope, sans-serif" font-size="13" font-weight="400" fill="#6B6B6B">Screen 11</text>
+<text x="64" y="3030" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">FEATURE</text>
+<text x="364" y="3030" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHAT IT DOES</text>
+<text x="824" y="3030" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">EFFORT</text>
+<text x="904" y="3030" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">DECISION</text>
+<text x="1034" y="3030" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHY</text>
+<rect x="64" y="3040" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3070" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Close checklist</text>
+<text x="364" y="3070" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Step-by-step month-end close showing what's blocking.</text>
+<text x="824" y="3070" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3054" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3071" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3070" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3088" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3118" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Lock a month</text>
+<text x="364" y="3118" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Prevent changes after closing, unlock with a note.</text>
+<text x="824" y="3118" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="3102" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3119" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3118" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3136" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3166" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">PDF report</text>
+<text x="364" y="3166" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">A month-end summary report as PDF.</text>
+<text x="824" y="3166" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3150" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3167" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3166" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3184" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3214" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">CSV export</text>
+<text x="364" y="3214" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Export transactions and matches as CSV.</text>
+<text x="824" y="3214" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="3198" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3215" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3214" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3232" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3262" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Tally export</text>
+<text x="364" y="3262" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Export entries in Tally's import format.</text>
+<text x="824" y="3262" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">L</text>
+<rect x="904" y="3246" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3263" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3262" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3280" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3310" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Audit trail</text>
+<text x="364" y="3310" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">A history of every match, fix and unlock.</text>
+<text x="824" y="3310" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3294" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3311" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3310" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3328" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3398" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#111111">Ask Settl</text>
+<text x="196.5" y="3398" font-family="Manrope, sans-serif" font-size="13" font-weight="400" fill="#6B6B6B">Screens 12, 13</text>
+<text x="64" y="3430" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">FEATURE</text>
+<text x="364" y="3430" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHAT IT DOES</text>
+<text x="824" y="3430" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">EFFORT</text>
+<text x="904" y="3430" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">DECISION</text>
+<text x="1034" y="3430" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHY</text>
+<rect x="64" y="3440" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3470" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Ask Settl side panel</text>
+<text x="364" y="3470" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Ask questions about your payments from any screen.</text>
+<text x="824" y="3470" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">L</text>
+<rect x="904" y="3454" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3471" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3470" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3488" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3518" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Permission before reading data</text>
+<text x="364" y="3518" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Ask before the AI reads transactions, with access</text>
+<text x="364" y="3538" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">durations.</text>
+<text x="824" y="3518" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3502" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3519" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3518" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Financial data is sensitive; users choose what</text>
+<text x="1034" y="3538" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">the AI sees and for how long, which builds</text>
+<text x="1034" y="3558" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">trust before they rely on it</text>
+<rect x="64" y="3576" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3606" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Answers cite transactions</text>
+<text x="364" y="3606" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Every number links to the transactions behind it.</text>
+<text x="824" y="3606" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3590" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3607" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3606" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3624" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3654" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Proactive insight</text>
+<text x="364" y="3654" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">One AI-noticed issue on the Overview, with actions.</text>
+<text x="824" y="3654" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3638" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3655" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3654" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3672" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3702" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Explain buttons</text>
+<text x="364" y="3702" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Explain a match, exception or transaction in place.</text>
+<text x="824" y="3702" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3686" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3703" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3702" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3720" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3750" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Suggested actions</text>
+<text x="364" y="3750" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">AI proposes a fix; the user confirms before anything</text>
+<text x="364" y="3770" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">changes.</text>
+<text x="824" y="3750" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3734" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3751" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3750" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3788" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3818" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Summary for your CA</text>
+<text x="364" y="3818" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Draft a one-page month summary for the accountant.</text>
+<text x="824" y="3818" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="3802" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3819" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3818" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3836" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3906" font-family="Sora, sans-serif" font-size="22" font-weight="700" fill="#111111">Platform and access</text>
+<text x="321.5" y="3906" font-family="Manrope, sans-serif" font-size="13" font-weight="400" fill="#6B6B6B">Screen 14</text>
+<text x="64" y="3938" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">FEATURE</text>
+<text x="364" y="3938" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHAT IT DOES</text>
+<text x="824" y="3938" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">EFFORT</text>
+<text x="904" y="3938" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">DECISION</text>
+<text x="1034" y="3938" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8A8A8A" letter-spacing="0.8">WHY</text>
+<rect x="64" y="3948" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="3978" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Files stay in the browser</text>
+<text x="364" y="3978" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Process statements locally; nothing uploaded to a server.</text>
+<text x="824" y="3978" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="3962" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="3979" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="3978" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="3996" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="4026" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Accounts and sign-in</text>
+<text x="364" y="4026" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Save work across devices with a login.</text>
+<text x="824" y="4026" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">L</text>
+<rect x="904" y="4010" width="64" height="24" rx="12" fill="#A16207" fill-opacity="0.12"/>
+<text x="916" y="4027" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#A16207">Later</text>
+<text x="1034" y="4026" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Needs server storage; MVP keeps all data in</text>
+<text x="1034" y="4046" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">the browser</text>
+<rect x="64" y="4064" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="4094" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Multiple branches</text>
+<text x="364" y="4094" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Filter and report by branch.</text>
+<text x="824" y="4094" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="4078" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="4095" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="4094" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="4112" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="4142" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Team members and roles</text>
+<text x="364" y="4142" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Invite an accountant or staff with limited access.</text>
+<text x="824" y="4142" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">L</text>
+<rect x="904" y="4126" width="64" height="24" rx="12" fill="#A16207" fill-opacity="0.12"/>
+<text x="916" y="4143" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#A16207">Later</text>
+<text x="1034" y="4142" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Sharing with a CA needs server storage; MVP</text>
+<text x="1034" y="4162" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">keeps all data in the browser</text>
+<rect x="64" y="4180" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="4210" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Light mode</text>
+<text x="364" y="4210" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">A light theme alongside the dark default.</text>
+<text x="824" y="4210" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">S</text>
+<rect x="904" y="4194" width="52" height="24" rx="12" fill="#15803D" fill-opacity="0.12"/>
+<text x="916" y="4211" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#15803D">MVP</text>
+<text x="1034" y="4210" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="4228" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="4258" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Mobile layout</text>
+<text x="364" y="4258" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Use Settl comfortably on a phone.</text>
+<text x="824" y="4258" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="4242" width="64" height="24" rx="12" fill="#A16207" fill-opacity="0.12"/>
+<text x="916" y="4259" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#A16207">Later</text>
+<text x="1034" y="4258" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Right now this is just a web app</text>
+<rect x="64" y="4276" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="4306" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Email alerts</text>
+<text x="364" y="4306" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Notify when a payout is late or a duplicate appears.</text>
+<text x="824" y="4306" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">M</text>
+<rect x="904" y="4290" width="64" height="24" rx="12" fill="#A16207" fill-opacity="0.12"/>
+<text x="916" y="4307" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#A16207">Later</text>
+<text x="1034" y="4306" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">Email alerts need a server watching the data;</text>
+<text x="1034" y="4326" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#111111">MVP is browser-only</text>
+<rect x="64" y="4344" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="4374" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Bank connection (Account</text>
+<text x="64" y="4394" font-family="Manrope, sans-serif" font-size="15" font-weight="700" fill="#111111">Aggregator)</text>
+<text x="364" y="4374" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">Fetch statements directly with consent. Needs a licensed</text>
+<text x="364" y="4394" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#6B6B6B">partner.</text>
+<text x="824" y="4374" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#111111">L</text>
+<rect x="904" y="4358" width="64" height="24" rx="12" fill="#A16207" fill-opacity="0.12"/>
+<text x="916" y="4375" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#A16207">Later</text>
+<text x="1034" y="4374" font-family="Manrope, sans-serif" font-size="14" font-weight="400" fill="#8A8A8A">—</text>
+<rect x="64" y="4412" width="1312" height="1" fill="#E6E6E6"/>
+<text x="64" y="4468" font-family="Manrope, sans-serif" font-size="13" font-weight="400" fill="#6B6B6B">Settl is a concept project created for a product design portfolio. Effort: S small, M medium, L large build.</text>
+</svg>

@@ -48,15 +48,17 @@ export function Transactions() {
       <TopBar title="Transactions" subtitle={`${data.bank.length} in ${data.period.label}`} />
       <div className="row" style={{ flex: 1, gap: 0, alignItems: "stretch", minHeight: 0 }}>
         <main className="c" style={{ gap: 16, minWidth: 0, flex: 1 }}>
-          <div className="between" style={{ flexWrap: "wrap" }}>
-            <div className="flexr">
-              <label className="search-box"><Icon name="search" size={16} /><input className="input" type="search" placeholder="Name, amount or reference" aria-label="Search transactions" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-              <select className="select" aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value as "all" | TxnStatus)}>
+          {/* The count stays on the right: the filters wrap among themselves instead of pushing it down. */}
+          <div className="between" style={{ flexWrap: "nowrap", alignItems: "flex-start" }}>
+            <div className="flexr" style={{ flex: "1 1 auto", minWidth: 0, flexWrap: "nowrap" }}>
+              {/* The search box gives up width when the slip opens, so the status filter stays on this row. */}
+              <label className="search-box" style={{ flex: "0 1 300px", minWidth: 140 }}><Icon name="search" size={16} /><input className="input" style={{ width: "100%" }} type="search" placeholder="Name, amount or reference" aria-label="Search transactions" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+              <select className="select" style={{ flex: "none" }} aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value as "all" | TxnStatus)}>
                 <option value="all">Status: All</option>
                 {(Object.keys(STATUS_PILL) as TxnStatus[]).map((k) => <option key={k} value={k}>{STATUS_PILL[k].label}</option>)}
               </select>
             </div>
-            <span className="glow-chip">{rows.length} shown</span>
+            <span className="glow-chip" style={{ flex: "none", whiteSpace: "nowrap" }}>{rows.length} shown</span>
           </div>
           <div className="tabs" role="tablist">
             {([["all", "All"], ["in", "Money in"], ["out", "Money out"]] as [Dir, string][]).map(([id, label]) => (
@@ -64,7 +66,9 @@ export function Transactions() {
             ))}
           </div>
           {/* Keeps the name column readable when the detail panel is open on a narrow screen. */}
-          <div className="card" style={{ padding: "0 6px", overflowX: "auto", flex: "none" }}>
+          {/* Filters and tabs above span the full width; the slip opens beside the list only, so they never move. */}
+          <div className="tx-split">
+          <div className="card" style={{ padding: "0 6px", overflowX: "auto", flex: "1 1 0", minWidth: 0 }}>
             <table className="t" style={{ tableLayout: "fixed", minWidth: 580 }}>
               <colgroup><col style={{ width: 76 }} /><col /><col style={{ width: 132 }} /><col style={{ width: 132 }} /></colgroup>
               <thead><tr><th>Date</th><th>Paid to / received from</th><th>Status</th><th className="r">Amount</th></tr></thead>
@@ -93,7 +97,6 @@ export function Transactions() {
               </tbody>
             </table>
           </div>
-        </main>
 
         {sel && sInfo && (
           <aside className="drawer" aria-label="Transaction details">
@@ -137,6 +140,8 @@ export function Transactions() {
             </div>
           </aside>
         )}
+          </div>
+        </main>
       </div>
     </>
   );
